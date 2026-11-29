@@ -17,12 +17,12 @@
 
 In accordance with **AUT** academic integrity guidelines, generative AI tools were used during the development of this prototype as follows:
 
-* **Tool Used:** Google Antigravity (powered by Google Gemini models).
+* **Tool Used:** Google Antigravity (AGY, powered by Google Gemini models).
 * **Scope of Use:**
   * Assisting with drafting and refining declarative agent specifications (`AGENTS.md`, `.antigravity/agents/*.md`, and `batch-deal-validator/SKILL.md`).
   * Generating boilerplate and iterating on the Python CSV sanitization/export CLI (`csv_processor.py`) and synthetic benchmark suites (`data/inputs/test_deals.csv`, `data/inputs/test_deals_large.csv`).
-  * Building and refining the interactive Live Multi-Agent Topology Simulator (`index.html`), architecture diagrams (`docs/diagrams/`), and technical documentation (`README.md`, `docs/ARCHITECTURE.md`).
-  * Debugging syntax, improving UI layout/accessibility (dark & light mode contrast, SVG connector rendering), and polishing documentation phrasing.
+  * Building and deploying the GitHub Pages website (`index.html`, `docs.html`, `.nojekyll`), architecture diagrams (`docs/diagrams/`), and rendered project documentation (`README.md`, `docs/ARCHITECTURE.md`, `docs/DISCLOSURE.md`) under the author's direction and assistance.
+  * Debugging syntax, improving UI layout/accessibility (dark & light mode contrast, anchor navigation, SVG connector rendering), and polishing documentation phrasing.
 * **Author Direction & Verification:**
   * All core architectural decisions, business rules (pricing tier boundaries, risk-score bands, hard-stop sanctions vetoes, discount caps, upfront wire/KYC controls, and zero-leakage context isolation), and presentation requirements were specified, reviewed, and approved by the author.
   * All AI-assisted code, prompts, and simulator logic were tested and verified by the author—achieving **15/15 PASS** on the functional edge-case suite (`test_deals.csv`) and **100/100 PASS** on the scale stress suite (`test_deals_large.csv`), with correlated audit traces logged in `logs/deal-validator-log.txt`.
