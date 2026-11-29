@@ -284,14 +284,32 @@
     }
 
     .clone-box {
-      background: #0f172a;
-      color: #e2e8f0;
-      border: 1px solid rgba(148, 163, 184, 0.28);
+      background-color: #0f172a !important;
+      color: #f1f5f9 !important;
+      border: 1px solid rgba(148, 163, 184, 0.32) !important;
+    }
+    .clone-box code {
+      background: transparent !important;
+      color: #f1f5f9 !important;
+    }
+    .clone-box button {
+      background-color: #1e293b !important;
+      color: #e2e8f0 !important;
+      border: 1px solid rgba(148, 163, 184, 0.4) !important;
     }
     html.light .clone-box {
-      background: #f1f5f9;
-      color: #0f172a;
-      border: 1px solid rgba(15, 23, 42, 0.16);
+      background-color: #e2e8f0 !important;
+      color: #0f172a !important;
+      border: 1px solid #94a3b8 !important;
+    }
+    html.light .clone-box code {
+      background: transparent !important;
+      color: #0f172a !important;
+    }
+    html.light .clone-box button {
+      background-color: #ffffff !important;
+      color: #0f172a !important;
+      border: 1px solid #94a3b8 !important;
     }
 
     html.light .text-white { color: #0f172a !important; }
@@ -378,9 +396,12 @@
             <p class="text-xs text-slate-400 leading-relaxed">
               Clone or download the full Multi-Agent Deal Validator codebase, test suites, and Python CLI.
             </p>
-            <div class="clone-box flex items-center justify-between gap-2 rounded-lg px-2.5 py-2 font-mono text-[11px]">
-              <code class="overflow-x-auto whitespace-nowrap select-all">git clone https://github.com/bjoynt2/deal-validator-prototype.git</code>
-              <button type="button" onclick="copyCloneCmd(this)" class="shrink-0 rounded border border-slate-500/40 px-2 py-0.5 text-[10px] font-semibold hover:border-emeraldGlow hover:text-emeraldGlow transition-colors cursor-pointer">Copy</button>
+            <div class="clone-box rounded-lg p-2.5 font-mono text-[11px] space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] font-bold uppercase tracking-wider opacity-70">HTTPS Clone</span>
+                <button type="button" onclick="copyCloneCmd(this)" class="shrink-0 rounded px-2 py-0.5 text-[10px] font-semibold hover:border-emeraldGlow hover:text-emeraldGlow transition-colors cursor-pointer">Copy</button>
+              </div>
+              <code class="block break-all leading-relaxed select-all">git clone https://github.com/bjoynt2/deal-validator-prototype.git</code>
             </div>
             <div class="flex flex-col gap-2 pt-1">
               <a href="https://github.com/bjoynt2/deal-validator-prototype/archive/refs/heads/main.zip" class="inline-flex items-center justify-center gap-1.5 rounded-lg bg-emeraldGlow/15 border border-emeraldGlow/40 px-3 py-2 text-xs font-semibold text-emeraldGlow hover:bg-emeraldGlow/25 transition-colors">
