@@ -17,8 +17,11 @@
 
 In accordance with **AUT** academic integrity guidelines, generative AI tools were used during the development of this prototype as follows:
 
-* **Tool Used:** Google Antigravity (AGY, powered by Google Gemini models).
+* **Tools Used:**
+  * **Google Antigravity (AGY):** Powered by Google Gemini models.
+  * **Google NotebookLM:** Used for research synthesis and infographic generation.
 * **Scope of Use:**
+  * Using **Google NotebookLM** to synthesize course and research literature and to generate visual infographics (including the hero conceptual diagram in `hero.jpg`).
   * Assisting with drafting and refining declarative agent specifications (`AGENTS.md`, `.antigravity/agents/*.md`, and `batch-deal-validator/SKILL.md`).
   * Generating boilerplate and iterating on the Python CSV sanitization/export CLI (`csv_processor.py`) and synthetic benchmark suites (`data/inputs/test_deals.csv`, `data/inputs/test_deals_large.csv`).
   * Building and deploying the GitHub Pages website (`index.html`, `docs.html`, `.nojekyll`), architecture diagrams (`docs/diagrams/`), and rendered project documentation (`README.md`, `docs/ARCHITECTURE.md`, `docs/DISCLOSURE.md`) under the author's direction and assistance.
