@@ -2,7 +2,7 @@
 
 ## Architecture & Frameworks
 
-* **Core Design:** The multi-agent topology, context-isolation boundaries, deterministic arbitration policy, §5 policy self-reflection loop, and row-level fault-isolation architecture for the **Multi-Agent Deal Validator** were designed and directed by **Brian Joynt** for **ONARIT804 — Master of Applied AI**.
+* **Core Design:** The multi-agent topology, context-isolation boundaries, deterministic arbitration policy, §5 policy self-reflection loop, and row-level fault-isolation architecture for the **Multi-Agent Deal Validator** were designed and directed by **Brian Joynt** for **ONARIT804 — Master of Applied AI**, following an in-depth review of the course curriculum and supporting research literature to ensure the solution is fit for purpose and rigorously grounded in both course concepts and established multi-agent AI research.
 * **Platform, Frameworks & Libraries:**
   * **Multi-Agent Orchestration Runtime:** Google Antigravity IDE / CLI (declarative Orchestrator rules in `AGENTS.md`, isolated subagent specifications under `.antigravity/agents/`, and procedural batch skill under `.agents/skills/batch-deal-validator/`), powered by **Google Gemini** models.
   * **Deterministic Ingestion & Audit CLI:** Python 3.10+ Standard Library only (`csv_processor.py` — zero third-party dependencies).
