@@ -672,16 +672,33 @@
         </div>
       </a>
 
-      <nav class="hidden md:flex items-center gap-7 text-xs font-medium text-slate-300">
+      <nav class="hidden md:flex items-center gap-6 text-xs font-medium text-slate-300">
         <a href="#simulator" class="hover:text-emeraldGlow transition-colors">Topology Simulator</a>
         <a href="#architecture" class="hover:text-emeraldGlow transition-colors">Architecture</a>
         <a href="#diagrams" class="hover:text-emeraldGlow transition-colors">Diagrams</a>
         <a href="#policy" class="hover:text-emeraldGlow transition-colors">Policy Matrix</a>
         <a href="#suites" class="hover:text-emeraldGlow transition-colors">Test Suites</a>
         <a href="#quickstart" class="hover:text-emeraldGlow transition-colors">Quick Start</a>
+        <a href="docs.html?file=README.md" class="hover:text-emeraldGlow transition-colors">README</a>
       </nav>
 
-      <div class="flex items-center gap-2.5">
+      <div class="flex items-center gap-2">
+        <a href="https://github.com/bjoynt2/deal-validator-prototype" target="_blank" rel="noopener" title="View source repository on GitHub" class="hidden sm:inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-surface px-2.5 py-2 text-xs font-semibold text-slate-200 hover:border-cyanGlow/60 hover:text-cyanGlow transition-all">
+          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+          </svg>
+          <span class="hidden xl:inline">GitHub</span>
+        </a>
+
+        <a href="https://github.com/bjoynt2/deal-validator-prototype/archive/refs/heads/main.zip" title="Download full repository as ZIP" class="hidden sm:inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-surface px-2.5 py-2 text-xs font-semibold text-slate-200 hover:border-emeraldGlow/60 hover:text-emeraldGlow transition-all">
+          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span class="hidden xl:inline">ZIP</span>
+        </a>
+
         <button id="btn-theme-toggle" onclick="toggleTheme()" aria-label="Switch to light mode" title="Toggle light / dark mode" class="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-surface px-3 py-2 text-xs font-semibold text-slate-200 hover:border-emeraldGlow/60 hover:text-emeraldGlow transition-all cursor-pointer">
           <!-- Sun icon (shown in dark mode to switch to light) -->
           <svg id="icon-theme-sun" class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -747,6 +764,21 @@
               </svg>
               Full-Screen Command Center
             </button>
+          </div>
+          <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs font-mono text-slate-400 lg:justify-end">
+            <a href="docs.html?file=README.md" class="inline-flex items-center gap-1.5 hover:text-emeraldGlow transition-colors">
+              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              Read README
+            </a>
+            <span class="text-slate-600">·</span>
+            <a href="https://github.com/bjoynt2/deal-validator-prototype/archive/refs/heads/main.zip" class="inline-flex items-center gap-1.5 hover:text-emeraldGlow transition-colors">
+              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Download Repo (.zip)
+            </a>
+            <span class="text-slate-600">·</span>
+            <a href="https://github.com/bjoynt2/deal-validator-prototype" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 hover:text-cyanGlow transition-colors">
+              View on GitHub ↗
+            </a>
           </div>
         </div>
       </div>
@@ -1801,6 +1833,33 @@
         <p class="mt-2 text-sm text-slate-400">
           Zero third-party Python dependencies. Works natively in Antigravity IDE/CLI with <code class="text-slate-200">AGENTS.md</code> and <code class="text-slate-200">batch-deal-validator</code>.
         </p>
+
+        <div class="mt-5 flex flex-wrap items-center justify-center gap-3">
+          <a href="https://github.com/bjoynt2/deal-validator-prototype/archive/refs/heads/main.zip" class="inline-flex items-center gap-2 rounded-xl bg-emeraldGlow px-4 py-2.5 text-xs font-bold text-obsidian shadow-glow-emerald hover:bg-emerald-300 transition-all">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            Download Code Repository (.zip)
+          </a>
+          <a href="https://github.com/bjoynt2/deal-validator-prototype" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-surface px-4 py-2.5 text-xs font-semibold text-white hover:border-cyanGlow/60 hover:text-cyanGlow transition-all">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+            </svg>
+            Browse on GitHub ↗
+          </a>
+          <a href="docs.html?file=README.md" class="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-surface px-4 py-2.5 text-xs font-semibold text-white hover:border-emeraldGlow/60 hover:text-emeraldGlow transition-all">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+            </svg>
+            Read Rendered README
+          </a>
+        </div>
+        <div class="mt-3 inline-flex items-center gap-2 rounded-lg border border-slate-800 bg-obsidian/90 px-3 py-1.5 font-mono text-[11px] text-slate-300">
+          <span class="text-emeraldGlow select-none">$</span>
+          <span class="select-all">git clone https://github.com/bjoynt2/deal-validator-prototype.git</span>
+        </div>
       </div>
 
       <div class="mt-8 glass rounded-2xl overflow-hidden">
@@ -1872,10 +1931,14 @@ python .agents/skills/batch-deal-validator/scripts/csv_processor.py export \
         <span>•</span>
         <span>Multi-Agent Deal Validation Protocol</span>
       </div>
-      <div class="flex items-center gap-5 font-mono text-xs text-slate-400">
-        <a href="README.md" class="hover:text-emeraldGlow transition-colors">README.md</a>
-        <a href="docs/ARCHITECTURE.md" class="hover:text-emeraldGlow transition-colors">ARCHITECTURE.md</a>
-        <a href="AGENTS.md" class="hover:text-emeraldGlow transition-colors">AGENTS.md</a>
+      <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-mono text-xs text-slate-400">
+        <a href="docs.html?file=README.md" class="hover:text-emeraldGlow transition-colors">README.md</a>
+        <a href="docs.html?file=docs/ARCHITECTURE.md" class="hover:text-emeraldGlow transition-colors">ARCHITECTURE.md</a>
+        <a href="docs.html?file=AGENTS.md" class="hover:text-emeraldGlow transition-colors">AGENTS.md</a>
+        <a href="docs.html?file=docs/DISCLOSURE.md" class="hover:text-emeraldGlow transition-colors">DISCLOSURE.md</a>
+        <span class="text-slate-700">|</span>
+        <a href="https://github.com/bjoynt2/deal-validator-prototype" target="_blank" rel="noopener" class="hover:text-cyanGlow transition-colors">GitHub Repo ↗</a>
+        <a href="https://github.com/bjoynt2/deal-validator-prototype/archive/refs/heads/main.zip" class="hover:text-emeraldGlow transition-colors">Download .zip</a>
       </div>
     </div>
   </footer>
