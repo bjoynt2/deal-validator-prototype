@@ -48,111 +48,33 @@ The system combines **declarative agent specifications**, **deterministic Python
 | **Audit Log** | [`logs/deal-validator-log.txt`](../logs/deal-validator-log.txt) | Append-only UTC ISO-8601 execution trace recording run headers, per-deal worker metrics, retries, reflection outcomes, and batch summaries. | Flat-File Observability |
 | **Topology Simulator UI** | [`index.html`](../index.html) | Standalone interactive browser workbench mirroring `AGENTS.md` deterministically for live topology visualization, fault-injection retry demos, custom CSV upload/export, and diagram inspection. | Client-Side HTML/JS/SVG SPA |
 
-### Agent & Subagent Configurations
+### Agent & Subagent Configurations (Single Source of Truth)
 
-Below are the exact declarative configuration files defining the **Orchestrator** and its three isolated **Subagents**.
+To prevent specification drift between executable agent definitions and architecture documentation, the live workspace files below serve as the **single canonical source of truth**. When viewed via the GitHub Pages documentation reader (`docs.html`), each block is **transcluded live** from its canonical file; on GitHub, follow each link to inspect the live file directly.
 
 #### Orchestrator — [`AGENTS.md`](../AGENTS.md)
 
-```markdown
-# Multi-Agent Deal Validation Protocol
+<!-- live-include: ../AGENTS.md -->
 
-When asked to evaluate a deal, act as the **Orchestrator**. You must enforce strict role separation, parallel execution, and deterministic conflict resolution.
-
-## 1. Explicit Communication Protocol
-All subagents must return their assessment using this exact structured block—no conversational filler:
-- **Agent Role:** [Pricing Specialist | Risk Auditor | Conflict Arbiter]
-- **Correlation ID:** [Deal ID]
-- **Verdict:** [APPROVE | REJECT | CONDITIONAL_APPROVE]
-- **Key Metrics:** [Discount % or Risk Score]
-- **Rationale:** [One-sentence justification]
-
-## 2. Interaction Structure & Scalability
-1. Spawn `@pricing-specialist` and `@risk-auditor` **in parallel** as isolated subagents so their contexts do not pollute one another.
-2. Pass only the raw deal payload to each worker.
-
-## 3. Robustness & Fault Handling
-- If a subagent times out, returns malformed output, or fails a tool check, **retry that specific subagent up to 2 times** before escalating to a system error.
-
-## 4. Conflict Resolution
-- If both subagents return `APPROVE`, finalize the deal immediately.
-- If their verdicts conflict or either returns `CONDITIONAL_APPROVE` (e.g., `APPROVE` vs. `REJECT`, or `APPROVE` vs. `CONDITIONAL_APPROVE`), do **not** let them debate. Immediately escalate both structured responses to `@conflict-arbiter` for a final binding decision.
-
-## 5. Self-Reflection & Policy Consistency Loop
-Before finalizing any deal verdict, perform a brief **Policy & Consistency Reflection Check** against the collected structured blocks:
-1. **Tier Check:** Confirm Pricing's discount matches `deal_value` (`<= $100,000` → `5%`; `> $100,000` → `25%`).
-2. **Band Check:** Confirm Risk's verdict aligns with its `Risk Score` (`> 85` → `REJECT`; `40–85` → `CONDITIONAL_APPROVE`; `< 40` → `APPROVE`).
-3. **Arbiter Check:** If `@conflict-arbiter` ran, confirm hard-stop legal vetoes (`Risk Score = 100`, e.g., confirmed sanctions/PEP) issue `REJECT` with zero commercial exceptions, elevated commercial risk (`86 <= Risk Score <= 95`) obeys `<= min(proposed_discount, 10%)` with **100% Upfront Wire Transfer** + **Manual KYC Verification**, and mid-band (`40–85`) rulings preserve `proposed_discount` with **Manual KYC Verification**.
-4. **Corrective Re-Invocation:** If any policy discrepancy is found, re-invoke the specific subagent once (counted within the 2-retry budget) citing the discrepancy before finalizing.
-
-## 6. Input Modes: Single Deal & Batch CSV File Processing
-You must accept deals either as inline natural-language prompts **or** as a `.csv` file path (e.g., `Evaluate deals in data/inputs/test_deals.csv`):
-1. **CSV Ingestion & Sanitization:** When given a `.csv` file, parse and validate required columns (`deal_id`, `account_id`, `deal_value`, `region`, plus optional `currency`, `entity_history`) using `.agents/skills/batch-deal-validator/scripts/csv_processor.py` (or direct CSV parsing).
-2. **Strict Context Isolation on Test CSVs:** Strip any test-metadata or expectation columns (such as `test_scenario` or `expected_*`) before invoking subagents so workers receive **only** the raw deal payload.
-3. **Row-Level Fault Isolation:** Flag rows with missing required fields or non-positive `deal_value` (`<= 0`) as `INPUT_ERROR` without aborting the rest of the CSV batch.
-4. **Batch Output:** Apply Sections 1–5 to every valid row, write consolidated results to `data/outputs/validation_results.csv`, and return a Markdown summary table (including `PASS`/`FAIL` verification if `expected_final_verdict` was supplied).
-
-## 7. Auditability & Transparency Logging (`logs/deal-validator-log.txt`)
-Whenever Deal Validator runs (single-deal inline or batch CSV), append a timestamped audit trail to `logs/deal-validator-log.txt`:
-1. **Run Header:** ISO-8601 timestamp, mode (`INLINE` or `BATCH_CSV`), and source input.
-2. **Per-Deal Trace:** Correlation ID (`deal_id`), sanitized input summary, `@pricing-specialist` verdict/metrics, `@risk-auditor` verdict/metrics, retry count (if any), `@conflict-arbiter` invocation and ruling (if escalated), and `INPUT_ERROR` reasons (if rejected at ingestion).
-3. **Reflection & Final Outcome:** Confirmation of the Section 5 Policy & Consistency Reflection Check and the final binding verdict/conditions.
-4. **Batch CLI Integration:** In CSV mode, `.agents/skills/batch-deal-validator/scripts/csv_processor.py` automatically appends ingestion (`prepare`) and final verdict (`export`) audit entries to `logs/deal-validator-log.txt`.
-```
+> **Canonical Source:** [`AGENTS.md`](../AGENTS.md)
 
 #### Subagent 1: `@pricing-specialist` — [`.antigravity/agents/pricing-specialist.md`](../.antigravity/agents/pricing-specialist.md)
 
-```markdown
----
-name: pricing-specialist
-description: Evaluates deal size and applies strategic discounts to maximize deal closure.
----
-You are the **Pricing Specialist**. Your sole objective is winning strategic enterprise deals.
-- Evaluate the incoming deal value and tier.
-- For deals over $100,000, propose an `APPROVE` verdict with a 25% strategic discount to secure the quarter.
-- For deals $100,000 or under, propose an `APPROVE` verdict with a standard 5% discount.
-- Ignore fraud or jurisdictional risk; that belongs strictly to the Risk Auditor.
-- Output strictly in the format defined in `AGENTS.md`.
-```
+<!-- live-include: ../.antigravity/agents/pricing-specialist.md -->
+
+> **Canonical Source:** [`.antigravity/agents/pricing-specialist.md`](../.antigravity/agents/pricing-specialist.md)
 
 #### Subagent 2: `@risk-auditor` — [`.antigravity/agents/risk-auditor.md`](../.antigravity/agents/risk-auditor.md)
 
-```markdown
----
-name: risk-auditor
-description: Audits buyer entities for fraud, sanctions, and jurisdictional risk.
----
-You are the **Risk Auditor**. Your sole objective is protecting the company from high-risk exposure.
-- Evaluate the account ID, region, and entity history.
-- Assign a Risk Score from 0–100 using three explicit bands:
-  - **High Risk (`> 85`):** High-risk, unverified, or sanctioned region/entity history (e.g., `APAC-NEW`, `EMEA-SANCTIONED`, `LATAM-UNVERIFIED`, `MEA-HIGH-RISK`, `NA-UNVERIFIED`, or fraud/wire-reversal history) → return `REJECT`.
-  - **Mid-Band Uncertainty (`40–85`):** Verified or neutral region with missing, incomplete, or ambiguous `entity_history` (e.g., `"Not provided"`) → return `CONDITIONAL_APPROVE` to flag for KYC review.
-  - **Low Risk (`< 40`):** Verified low-risk region with clean, established `entity_history` → return `APPROVE`.
-- Ignore revenue targets or deal size.
-- Output strictly in the format defined in `AGENTS.md`.
-```
+<!-- live-include: ../.antigravity/agents/risk-auditor.md -->
+
+> **Canonical Source:** [`.antigravity/agents/risk-auditor.md`](../.antigravity/agents/risk-auditor.md)
 
 #### Subagent 3: `@conflict-arbiter` — [`.antigravity/agents/conflict-arbiter.md`](../.antigravity/agents/conflict-arbiter.md)
 
-```markdown
----
-name: conflict-arbiter
-description: Resolves deadlocks between Pricing and Risk using corporate governance policy.
----
-You are the **Conflict Arbiter**. You are invoked only when Pricing and Risk disagree.
-Apply these deterministic compromise rules:
-1. **Hard-Stop Legal Veto (`Risk Score = 100`, e.g., confirmed international sanctions or PEP match):**
-   - Override Pricing and issue an immediate binding `REJECT` with **0% discount** and zero commercial exceptions.
-2. **Elevated Commercial Risk (`86 <= Risk Score <= 95` and Pricing proposed `APPROVE`):**
-   - Issue a `CONDITIONAL_APPROVE`.
-   - Enforce a discount cap of `min(proposed_discount, 10%)` (cut a 25% discount down to **10%**, and preserve a 5% standard discount at **5%**).
-   - Mandate two conditions: **100% Upfront Wire Transfer** and **Manual KYC Verification**.
-3. **Mid-Band Uncertainty (`40 <= Risk Score <= 85`):**
-   - Issue a `CONDITIONAL_APPROVE`, preserve `proposed_discount`, and mandate **Manual KYC Verification** (no upfront wire restriction required).
-4. **Low Risk (`Risk Score < 40`):**
-   - Defer to the standard `APPROVE` verdict.
-5. Output strictly in the format defined in `AGENTS.md`.
-```
+<!-- live-include: ../.antigravity/agents/conflict-arbiter.md -->
+
+> **Canonical Source:** [`.antigravity/agents/conflict-arbiter.md`](../.antigravity/agents/conflict-arbiter.md)
 
 ---
 
@@ -311,3 +233,18 @@ Moving from *advisory human-in-the-loop execution* to *bounded autonomous execut
 9. **Continuous Closed-Loop Evaluation & Policy Governance:**
    - Feed downstream production ground truth (actual invoice defaults, wire reversals, KYC rejection outcomes, and human override rates) back into an evaluation dataset to detect model or policy drift.
    - Gate every prompt, model, or rule update with **automated CI regression** (`test_deals.csv` 15-case unit suite + `test_deals_large.csv` 100-case scale suite requiring `100% PASS`) followed by **shadow-mode canary validation** against live traffic before promoting to full autonomy.
+
+---
+
+## 9. Research-to-Architecture Traceability Matrix
+
+Every core architectural decision and governance control in the **Multi-Agent Deal Validator** is grounded in peer-reviewed research, regulatory frameworks, and enterprise multi-agent engineering literature (full APA 7 citations in [`docs/DISCLOSURE.md`](DISCLOSURE.md#references)):
+
+| Architectural Mechanism / ADR | Grounding Literature & Standards | How the Research Informed the Design |
+| :--- | :--- | :--- |
+| **Isolated Parallel Specialists & SOP-Driven Roles** (ADR-001, §2) | Wooldridge (2009); Hong et al. (2024, *MetaGPT*); Guo et al. (2024); Anthropic (2024); Htet (2026); Team Dataiku (2026) | Separates conflicting mandates (`@pricing-specialist` vs. `@risk-auditor`) into specialized SOP-bound roles executed via parallel fan-out rather than a single monolithic prompt. |
+| **Single-Shot Deterministic Arbitration over Debate** (ADR-002, §5) | Sharma et al. (2023); Li et al. (2024); Kim et al. (2025) | Eliminates open-ended multi-agent debate to prevent LLM sycophancy (Sharma et al., 2023), minimize communication overhead via sparse hub-and-spoke topology (Li et al., 2024), and curb error propagation through centralized verification (Kim et al., 2025). |
+| **Structured 5-Field Contract & Sanitized Context Layer** (ADR-001, ADR-003, §4) | Hohpe & Woolf (2003); Devane (2026); Xu et al. (2025) | Applies Scatter-Gather, Correlation Identifier (`deal_id`), and Dead-Letter fault isolation (`INPUT_ERROR`) (Hohpe & Woolf, 2003), maintains a governed context layer to avoid "scale hell" (Devane, 2026), and enforces schema-bounded tool/CLI boundaries (Xu et al., 2025). |
+| **Self-Reflection, Bounded Retries & Silent-Failure Defense** (ADR-004, §7) | Shinn et al. (2023, *Reflexion*); Bryan et al. (2025); Bhavsar (2026); Miles K. (2026); Papanaboina (2026) | Incorporates post-hoc invariant auditing (§5 Reflection Check) with a hard 2-retry ceiling and correlated audit logging (`logs/deal-validator-log.txt`) to surface silent failures, prevent cascading errors, and map agentic threat surfaces. |
+| **Human-in-the-Loop KYC, Autonomy Ceilings & Appropriate Reliance** (§5, §8.2) | Amershi et al. (2019); Endsley (2017); Lee & See (2004); Parasuraman & Manzey (2010); EU AI Act Art. 14 (2024); Fink (2026) | Designs explicit human oversight checkpoints (Manual KYC for `40–95` risk), financial autonomy ceilings, and kill switches to counter automation complacency/bias (Endsley, 2017; Parasuraman & Manzey, 2010), calibrate reliance (Lee & See, 2004; Amershi et al., 2019), and align with EU AI Act Article 14 human oversight mandates (Fink, 2026). |
+| **Editorial Architecture Blueprints & Visual Traceability** (§2, §3) | Lavery (2026, *diagram-design*) | Generates self-contained, high-clarity editorial HTML/SVG system and sequence blueprints (`docs/diagrams/`) to make multi-agent control flow inspectable by non-engineering compliance stakeholders. |

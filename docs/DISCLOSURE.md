@@ -42,6 +42,8 @@ In accordance with **AUT** academic integrity guidelines, generative AI tools we
 
 ## References
 
+> *For a direct mapping showing how each reference below informed specific ADRs, governance rules, and failure mitigations, see the [Research-to-Architecture Traceability Matrix](ARCHITECTURE.md#9-research-to-architecture-traceability-matrix).*
+
 * Amershi, S., Weld, D., Vorvoreanu, M., Fourney, A., Nushi, B., Collisson, P., Suh, J., Iqbal, S., Bennett, P. N., Inkpen, K., Teevan, J., Kikin-Gil, R., & Horvitz, E. (2019). Guidelines for human-AI interaction. In *Proceedings of the 2019 CHI Conference on Human Factors in Computing Systems* (Paper 3, pp. 1–13). Association for Computing Machinery. [https://doi.org/10.1145/3290605.3300233](https://doi.org/10.1145/3290605.3300233)
 * Anthropic. (2024, December 19). *Building effective agents*. [https://www.anthropic.com/engineering/building-effective-agents](https://www.anthropic.com/engineering/building-effective-agents)
 * Bhavsar, P. (2026). Types of multi-agent system failures: 7 common failures. *Splunk Blogs*. [https://www.splunk.com/en_us/blog/artificial-intelligence/multi-agent-system-failures.html](https://www.splunk.com/en_us/blog/artificial-intelligence/multi-agent-system-failures.html)

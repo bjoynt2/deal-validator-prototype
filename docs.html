@@ -526,7 +526,30 @@
       try {
         const res = await fetch(cleanPath, { cache: 'no-cache' });
         if (!res.ok) throw new Error(`HTTP ${res.status} while loading ${cleanPath}`);
-        const mdText = await res.text();
+        let mdText = await res.text();
+
+        // Live-transclude canonical source files referenced via <!-- live-include: path -->
+        const includePattern = /<!--\s*live-include:\s*([^\s]+)\s*-->/g;
+        const includeMatches = [...mdText.matchAll(includePattern)];
+        if (includeMatches.length > 0) {
+          const replacements = await Promise.all(
+            includeMatches.map(async (m) => {
+              const targetPath = resolveRelativePath(cleanPath, m[1]);
+              try {
+                const incRes = await fetch(targetPath, { cache: 'no-cache' });
+                if (!incRes.ok) throw new Error(`HTTP ${incRes.status}`);
+                const incText = (await incRes.text()).trimEnd();
+                const fence = incText.includes('```') ? '````' : '```';
+                return { token: m[0], content: `${fence}markdown\n${incText}\n${fence}` };
+              } catch (e) {
+                return { token: m[0], content: `> *Could not live-load \`${targetPath}\` (${e.message}).*` };
+              }
+            })
+          );
+          for (const { token, content } of replacements) {
+            mdText = mdText.replace(token, content);
+          }
+        }
 
         marked.setOptions({ gfm: true, breaks: false });
         const rawHtml = marked.parse(mdText);
