@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="dark scroll-smooth">
+<html lang="en" class="light scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -10,14 +10,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <!-- Apply saved theme before first paint to prevent flash -->
+  <!-- Apply saved theme before first paint to prevent flash (Light mode default) -->
   <script>
     (function () {
       try {
         var saved = localStorage.getItem('deal-validator-theme');
-        if (saved === 'light') {
-          document.documentElement.classList.remove('dark');
-          document.documentElement.classList.add('light');
+        if (saved === 'dark') {
+          document.documentElement.classList.remove('light');
+          document.documentElement.classList.add('dark');
         }
       } catch (_) {}
     })();
