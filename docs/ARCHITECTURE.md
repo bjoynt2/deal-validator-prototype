@@ -1,6 +1,7 @@
 # Agentic System Architecture — Multi-Agent Deal Validator
 
 **Document Type:** Solution Architecture & Design Specification  
+**Academic Context:** ONARIT804 Assessment 2A: Designing an Agentic AI System (Master of Applied AI)  
 **System:** Deal Validator Prototype (`deal-validator-prototype`)  
 **Runtime Platform:** Antigravity Multi-Agent Orchestration + Python 3 Standard Library  
 **Governance Source of Truth:** [`AGENTS.md`](../AGENTS.md)  
