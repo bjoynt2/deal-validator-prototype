@@ -430,7 +430,19 @@
 
   <script>
     const REPO_URL = 'https://github.com/bjoynt2/deal-validator-prototype';
-    const ALLOWED_EXTS = ['.md', '.txt'];
+    let currentFile = null;
+
+    function scrollToHash(rawHash) {
+      if (!rawHash) return;
+      const hash = decodeURIComponent(rawHash.replace(/^#/, ''));
+      if (!hash) return;
+      const target =
+        document.getElementById(hash) ||
+        document.getElementById(hash.replace(/-+/g, '-'));
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
 
     function copyCloneCmd(btn) {
       navigator.clipboard.writeText('git clone https://github.com/bjoynt2/deal-validator-prototype.git').then(() => {
@@ -469,7 +481,12 @@
     }
 
     function slugify(text) {
-      return text.toLowerCase().replace(/[^a-z0-9\s-]/g, '').trim().replace(/\s+/g, '-');
+      return text
+        .toLowerCase()
+        .trim()
+        .replace(/[^\w\s-]/g, '')
+        .replace(/\s+/g, '-')
+        .replace(/-+/g, '-');
     }
 
     function updateTabs(activeFile) {
@@ -484,6 +501,7 @@
     async function loadDoc(filePath, pushState = true) {
       // Basic path safety: keep within repository
       const cleanPath = filePath.replace(/^\/+/, '').replace(/\.\./g, '');
+      currentFile = cleanPath;
       const loadingEl = document.getElementById('doc-loading');
       const errorEl = document.getElementById('doc-error');
       const contentEl = document.getElementById('doc-content');
@@ -501,6 +519,7 @@
       if (pushState) {
         const url = new URL(window.location.href);
         url.searchParams.set('file', cleanPath);
+        url.hash = '';
         window.history.pushState({ file: cleanPath }, '', url.toString());
       }
 
@@ -536,11 +555,22 @@
         // Rewrite internal links
         contentEl.querySelectorAll('a').forEach((a) => {
           const href = a.getAttribute('href');
-          if (!href || href.startsWith('#') || /^(https?:|mailto:)/i.test(href)) {
-            if (/^https?:/i.test(href || '')) {
-              a.setAttribute('target', '_blank');
-              a.setAttribute('rel', 'noopener');
-            }
+          if (!href || /^(mailto:)/i.test(href)) return;
+
+          if (href.startsWith('#')) {
+            a.addEventListener('click', (e) => {
+              e.preventDefault();
+              scrollToHash(href);
+              const url = new URL(window.location.href);
+              url.hash = href;
+              window.history.replaceState({ file: cleanPath }, '', url.toString());
+            });
+            return;
+          }
+
+          if (/^https?:/i.test(href)) {
+            a.setAttribute('target', '_blank');
+            a.setAttribute('rel', 'noopener');
             return;
           }
 
@@ -553,8 +583,7 @@
               e.preventDefault();
               loadDoc(resolved).then(() => {
                 if (hashPart) {
-                  const target = document.getElementById(hashPart);
-                  if (target) target.scrollIntoView({ behavior: 'smooth' });
+                  scrollToHash(hashPart);
                 } else {
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }
@@ -589,24 +618,42 @@
           pre.appendChild(btn);
         });
 
-        // Build sidebar TOC from h2 & h3
+        // Assign unique IDs to all headings & build sidebar TOC from h2 & h3
         tocEl.innerHTML = '';
-        const headings = contentEl.querySelectorAll('h2, h3');
-        headings.forEach((h) => {
-          const id = slugify(h.textContent);
+        const usedIds = new Map();
+        contentEl.querySelectorAll('h1, h2, h3, h4, h5, h6').forEach((h) => {
+          const baseId = slugify(h.textContent) || 'section';
+          const count = usedIds.get(baseId) || 0;
+          usedIds.set(baseId, count + 1);
+          const id = count === 0 ? baseId : `${baseId}-${count}`;
           h.id = id;
-          const li = document.createElement('li');
-          if (h.tagName === 'H3') li.className = 'pl-3';
-          const link = document.createElement('a');
-          link.href = `#${id}`;
-          link.textContent = h.textContent;
-          link.className = 'block truncate hover:text-emeraldGlow transition-colors';
-          li.appendChild(link);
-          tocEl.appendChild(li);
+          h.style.scrollMarginTop = '5.5rem';
+
+          if (h.tagName === 'H2' || h.tagName === 'H3') {
+            const li = document.createElement('li');
+            if (h.tagName === 'H3') li.className = 'pl-3';
+            const link = document.createElement('a');
+            link.href = `#${id}`;
+            link.textContent = h.textContent;
+            link.className = 'block truncate hover:text-emeraldGlow transition-colors';
+            link.addEventListener('click', (e) => {
+              e.preventDefault();
+              scrollToHash(id);
+              const url = new URL(window.location.href);
+              url.hash = `#${id}`;
+              window.history.replaceState({ file: cleanPath }, '', url.toString());
+            });
+            li.appendChild(link);
+            tocEl.appendChild(li);
+          }
         });
 
         loadingEl.classList.add('hidden');
         contentEl.classList.remove('hidden');
+
+        if (window.location.hash) {
+          requestAnimationFrame(() => scrollToHash(window.location.hash));
+        }
       } catch (err) {
         loadingEl.classList.add('hidden');
         errorEl.classList.remove('hidden');
@@ -622,7 +669,12 @@
 
     window.addEventListener('popstate', () => {
       const params = new URLSearchParams(window.location.search);
-      loadDoc(params.get('file') || 'README.md', false);
+      const nextFile = params.get('file') || 'README.md';
+      if (nextFile !== currentFile) {
+        loadDoc(nextFile, false);
+      } else if (window.location.hash) {
+        scrollToHash(window.location.hash);
+      }
     });
 
     syncThemeIcons();
