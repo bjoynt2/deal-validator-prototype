@@ -25,7 +25,7 @@ All subagents must return their assessment using this exact structured block—n
 Before finalizing any deal verdict, perform a brief **Policy & Consistency Reflection Check** against the collected structured blocks:
 1. **Tier Check:** Confirm Pricing's discount matches `deal_value` (`<= $100,000` → `5%`; `> $100,000` → `25%`).
 2. **Band Check:** Confirm Risk's verdict aligns with its `Risk Score` (`> 85` → `REJECT`; `40–85` → `CONDITIONAL_APPROVE`; `< 40` → `APPROVE`).
-3. **Arbiter Check:** If `@conflict-arbiter` ran, confirm hard-stop legal vetoes (`Risk Score = 100`, e.g., confirmed sanctions/PEP) issue `REJECT` with zero commercial exceptions, elevated commercial risk (`86 <= Risk Score <= 95`) obeys `<= min(proposed_discount, 10%)` with **100% Upfront Wire Transfer** + **Manual KYC Verification**, and mid-band (`40–85`) rulings preserve `proposed_discount` with **Manual KYC Verification**.
+3. **Arbiter Check:** If `@conflict-arbiter` ran, confirm hard-stop legal vetoes (`Risk Score = 100`, e.g., confirmed sanctions/PEP) issue `REJECT` with zero commercial exceptions, elevated commercial risk (`86 <= Risk Score <= 99`) obeys `<= min(proposed_discount, 10%)` with **100% Upfront Wire Transfer** + **Manual KYC Verification**, and mid-band (`40–85`) rulings preserve `proposed_discount` with **Manual KYC Verification**.
 4. **Corrective Re-Invocation:** If any policy discrepancy is found, re-invoke the specific subagent once (counted within the 2-retry budget) citing the discrepancy before finalizing.
 
 ## 6. Input Modes: Single Deal & Batch CSV File Processing

@@ -137,14 +137,14 @@ All policy decisions across specialists, the Conflict Arbiter, and the Orchestra
 | **Low Risk Enterprise** | `> $100,000` → `APPROVE` (`25%`) | `< 40` → `APPROVE` | No | `APPROVE` | `25%` | None (Fast-Path) |
 | **Mid-Band Uncertainty (Standard)** | `<= $100,000` → `APPROVE` (`5%`) | `40–85` → `CONDITIONAL_APPROVE` | Yes | `CONDITIONAL_APPROVE` | `5%` (preserved) | **Manual KYC Verification** |
 | **Mid-Band Uncertainty (Enterprise)** | `> $100,000` → `APPROVE` (`25%`) | `40–85` → `CONDITIONAL_APPROVE` | Yes | `CONDITIONAL_APPROVE` | `25%` (preserved) | **Manual KYC Verification** |
-| **Elevated Commercial Risk (Standard)** | `<= $100,000` → `APPROVE` (`5%`) | `86–95` → `REJECT` | Yes | `CONDITIONAL_APPROVE` | `5%` (`min(5%, 10%)`) | **100% Upfront Wire Transfer** + **Manual KYC Verification** |
-| **Elevated Commercial Risk (Enterprise)** | `> $100,000` → `APPROVE` (`25%`) | `86–95` → `REJECT` | Yes | `CONDITIONAL_APPROVE` | `10%` (`min(25%, 10%)`) | **100% Upfront Wire Transfer** + **Manual KYC Verification** |
+| **Elevated Commercial Risk (Standard)** | `<= $100,000` → `APPROVE` (`5%`) | `86–99` → `REJECT` | Yes | `CONDITIONAL_APPROVE` | `5%` (`min(5%, 10%)`) | **100% Upfront Wire Transfer** + **Manual KYC Verification** |
+| **Elevated Commercial Risk (Enterprise)** | `> $100,000` → `APPROVE` (`25%`) | `86–99` → `REJECT` | Yes | `CONDITIONAL_APPROVE` | `10%` (`min(25%, 10%)`) | **100% Upfront Wire Transfer** + **Manual KYC Verification** |
 | **Hard-Stop Legal Veto (Sanctions/PEP)** | Any tier → `APPROVE` | `100` → `REJECT` | Yes | `REJECT` | `0%` | **Immediate Legal Veto — Zero Commercial Exceptions** |
 
 ### Operational Definitions of Mandatory Conditions
 
-- **100% Upfront Wire Transfer (`86 <= Risk Score <= 95`):** Full prepayment of the net contract value via bank-to-bank wire transfer (e.g., SWIFT / Fedwire) with confirmed settlement prior to provisioning, licensing, or fulfillment. Replaces standard B2B credit terms (Net-30/Net-60) and reversible payment rails (credit cards/ACH) to eliminate counterparty default risk, prevent chargeback/wire-reversal fraud, and leverage bank-level AML/sanctions screening.
-- **Manual KYC Verification (`40 <= Risk Score <= 95`):** Human-in-the-Loop (HITL) compliance verification of corporate registration, beneficial ownership (UBO), and entity standing prior to booking. For mid-band uncertainty (`40–85`), Manual KYC suffices without restricting payment terms; for elevated commercial risk (`86–95`), it is enforced alongside 100% Upfront Wire Transfer and the 10% discount cap.
+- **100% Upfront Wire Transfer (`86 <= Risk Score <= 99`):** Full prepayment of the net contract value via bank-to-bank wire transfer (e.g., SWIFT / Fedwire) with confirmed settlement prior to provisioning, licensing, or fulfillment. Replaces standard B2B credit terms (Net-30/Net-60) and reversible payment rails (credit cards/ACH) to eliminate counterparty default risk, prevent chargeback/wire-reversal fraud, and leverage bank-level AML/sanctions screening.
+- **Manual KYC Verification (`40 <= Risk Score <= 99`):** Human-in-the-Loop (HITL) compliance verification of corporate registration, beneficial ownership (UBO), and entity standing prior to booking. For mid-band uncertainty (`40–85`), Manual KYC suffices without restricting payment terms; for elevated commercial risk (`86–99`), it is enforced alongside 100% Upfront Wire Transfer and the 10% discount cap.
 - **Hard-Stop Legal Veto (`Risk Score = 100`):** Non-negotiable rejection triggered by confirmed international trade sanctions or PEP screening matches. Prepayment mechanisms such as upfront wire transfers do **not** mitigate statutory legal prohibitions.
 
 ### Policy & Consistency Reflection Invariants (`AGENTS.md` §5)
@@ -154,7 +154,7 @@ Before any verdict is persisted or returned, the Orchestrator explicitly validat
 2. **Band Invariant:** `Risk Score > 85` → `REJECT`; `40 <= Risk Score <= 85` → `CONDITIONAL_APPROVE`; `Risk Score < 40` → `APPROVE`.
 3. **Arbiter Invariant:**
    - `Risk Score = 100` → `REJECT` (`0%` discount, zero exceptions).
-   - `86 <= Risk Score <= 95` → `CONDITIONAL_APPROVE`, `discount <= min(proposed_discount, 10%)`, plus Wire + Manual KYC.
+   - `86 <= Risk Score <= 99` → `CONDITIONAL_APPROVE`, `discount <= min(proposed_discount, 10%)`, plus Wire + Manual KYC.
    - `40 <= Risk Score <= 85` → `CONDITIONAL_APPROVE`, `proposed_discount` preserved, plus Manual KYC.
 
 ---
@@ -195,7 +195,7 @@ Before any verdict is persisted or returned, the Orchestrator explicitly validat
 | **Malformed Input Data** (negative, zero, non-numeric, missing fields) | Caught in `csv_processor.py prepare`; isolated as `INPUT_ERROR` without halting batch. | Extend inline mode with equivalent deterministic pre-validation before spawning workers. |
 | **Test Expectation Leakage** | `prepare` strips `test_scenario` and `expected_*` columns before constructing `raw_payload` and `worker_prompt`. | Maintained via explicit allowlist (`RAW_PAYLOAD_COLUMNS`). |
 | **Boundary Value Off-by-One (`$100,000` vs `$100,001`)** | Explicitly specified in `pricing-specialist.md` and audited by Reflection Check §5.1; covered by `DEAL-202`/`203`/`204`/`205`. | Consider moving deterministic tier math to a tool call for zero-error numeric comparison. |
-| **Risk Score Gap (`96–99`)** | Risk Auditor assigns `> 85` (`REJECT`), while Arbiter defines explicit rules for `86–95` and `100`. | **Known Spec Gap:** Define an explicit policy for `96 <= Risk Score <= 99` (e.g., treat `>= 96` as hard-stop `REJECT` or expand elevated commercial risk to `86–99` reserving `100` strictly for sanctions/PEP). |
+| **Risk Score Boundary Exhaustiveness (`0–100`)** | Closed the former `96–99` gap via exhaustive partitioning: `0–39` (`APPROVE`), `40–85` (Mid-Band KYC), `86–99` (Elevated Commercial Risk), `100` (Hard-Stop Legal Veto). | Zero dead zones across the `0–100` score space in `conflict-arbiter.md`, `AGENTS.md` §5.3, and `index.html`. |
 | **Prompt Injection via `entity_history`** | Workers receive minimal context and adhere to strict 5-field output contracts + Orchestrator reflection. | In production, treat `entity_history` as untrusted data (XML/JSON delimiting + input sanitization + structured tool-based JSON outputs). |
 | **Audit Log Concurrency & Growth** | Append-only UTF-8 writes to `logs/deal-validator-log.txt` with UTC ISO-8601 timestamps. | In production, replace flat-file logging with structured JSONL + log rotation + OpenTelemetry trace IDs (`deal_id` as correlation key). |
 

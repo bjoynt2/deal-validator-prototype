@@ -1653,7 +1653,7 @@
               <tr class="hover:bg-slate-800/35 transition-colors">
                 <td class="px-5 py-3.5 font-semibold text-white">Elevated Commercial Risk</td>
                 <td class="px-4 py-3.5 font-mono text-cyanGlow">&le; $100k (5%)</td>
-                <td class="px-4 py-3.5 font-mono text-rose-400">86–95 (REJECT)</td>
+                <td class="px-4 py-3.5 font-mono text-rose-400">86–99 (REJECT)</td>
                 <td class="px-4 py-3.5"><span class="rounded bg-amberGlow/15 px-2 py-0.5 font-mono text-[10px] text-amberGlow">Invoked</span></td>
                 <td class="px-4 py-3.5"><span class="rounded-full bg-amberGlow/15 border border-amberGlow/30 px-2.5 py-0.5 font-mono text-[10px] font-bold text-amberGlow">CONDITIONAL_APPROVE</span></td>
                 <td class="px-4 py-3.5 text-slate-300"><strong>5%</strong> <code class="text-slate-400">min(5%,10%)</code> • 100% Upfront Wire + Manual KYC</td>
@@ -1662,7 +1662,7 @@
               <tr class="hover:bg-slate-800/35 transition-colors">
                 <td class="px-5 py-3.5 font-semibold text-white">Elevated Commercial Risk</td>
                 <td class="px-4 py-3.5 font-mono text-cyanGlow">&gt; $100k (25%)</td>
-                <td class="px-4 py-3.5 font-mono text-rose-400">86–95 (REJECT)</td>
+                <td class="px-4 py-3.5 font-mono text-rose-400">86–99 (REJECT)</td>
                 <td class="px-4 py-3.5"><span class="rounded bg-amberGlow/15 px-2 py-0.5 font-mono text-[10px] text-amberGlow">Invoked</span></td>
                 <td class="px-4 py-3.5"><span class="rounded-full bg-amberGlow/15 border border-amberGlow/30 px-2.5 py-0.5 font-mono text-[10px] font-bold text-amberGlow">CONDITIONAL_APPROVE</span></td>
                 <td class="px-4 py-3.5 text-slate-300"><strong>Capped at 10%</strong> • 100% Upfront Wire + Manual KYC</td>
@@ -1699,7 +1699,7 @@
             100% Upfront Wire Transfer
           </div>
           <p class="mt-2 text-xs leading-relaxed text-slate-300">
-            Requires full prepayment of the contract value via settled bank-to-bank wire (e.g., SWIFT/Fedwire) <strong class="text-white">before delivery or provisioning</strong>. Replaces Net-30/60 credit terms on elevated-risk deals (<code class="text-amberGlow">86–95</code>) to eliminate default risk, prevent chargebacks, and add bank-level AML screening.
+            Requires full prepayment of the contract value via settled bank-to-bank wire (e.g., SWIFT/Fedwire) <strong class="text-white">before delivery or provisioning</strong>. Replaces Net-30/60 credit terms on elevated-risk deals (<code class="text-amberGlow">86–99</code>) to eliminate default risk, prevent chargebacks, and add bank-level AML screening.
           </p>
         </div>
         <div class="rounded-xl border border-cyanGlow/25 bg-panel/60 p-4">
@@ -1708,7 +1708,7 @@
             Manual KYC Verification
           </div>
           <p class="mt-2 text-xs leading-relaxed text-slate-300">
-            Human compliance review of legal entity registration, ultimate beneficial ownership (UBO), and standing before booking. Enforced alone for mid-band uncertainty (<code class="text-cyanGlow">40–85</code>) and paired with upfront wire for elevated commercial risk (<code class="text-amberGlow">86–95</code>).
+            Human compliance review of legal entity registration, ultimate beneficial ownership (UBO), and standing before booking. Enforced alone for mid-band uncertainty (<code class="text-cyanGlow">40–85</code>) and paired with upfront wire for elevated commercial risk (<code class="text-amberGlow">86–99</code>).
           </p>
         </div>
         <div class="rounded-xl border border-crimsonGlow/25 bg-panel/60 p-4">
@@ -1990,10 +1990,10 @@ python .agents/skills/batch-deal-validator/scripts/csv_processor.py export \
         title: '@conflict-arbiter',
         tag: 'BINDING GOVERNANCE POLICY',
         color: 'text-amberGlow',
-        body: 'Invoked only when Pricing and Risk conflict or Risk returns CONDITIONAL_APPROVE. No debate allowed. Score 100 -> REJECT (0% veto); 86–95 -> CONDITIONAL_APPROVE capped at min(proposed, 10%) + 100% Upfront Wire + Manual KYC; 40–85 -> preserve discount + Manual KYC.',
+        body: 'Invoked only when Pricing and Risk conflict or Risk returns CONDITIONAL_APPROVE. No debate allowed. Score 100 -> REJECT (0% veto); 86–99 -> CONDITIONAL_APPROVE capped at min(proposed, 10%) + 100% Upfront Wire + Manual KYC; 40–85 -> preserve discount + Manual KYC.',
         inputs: 'Both Pricing & Risk 5-field blocks',
         outputs: 'Final binding 5-field ruling',
-        invariants: ['Score 100 -> Hard Veto', '86–95 -> <=10% + Wire + KYC', '40–85 -> Keep % + KYC']
+        invariants: ['Score 100 -> Hard Veto', '86–99 -> <=10% + Wire + KYC', '40–85 -> Keep % + KYC']
       },
       reflect: {
         title: '§5 Policy & Consistency Reflection Loop',
@@ -2419,7 +2419,7 @@ python .agents/skills/batch-deal-validator/scripts/csv_processor.py export \
           finalVerdict = 'REJECT';
           finalMetrics = '0% Discount (Hard-Stop Legal Veto)';
           finalRationale = 'Confirmed international trade sanctions/PEP match (Risk Score 100) triggers an immediate hard-stop legal veto (REJECT) with zero commercial exceptions.';
-        } else if (riskScore >= 86 && riskScore <= 95) {
+        } else if (riskScore >= 86 && riskScore <= 99) {
           const capped = Math.min(proposedDiscount, 10);
           finalVerdict = 'CONDITIONAL_APPROVE';
           finalMetrics = `${capped}% Discount (Wire + Manual KYC)`;
