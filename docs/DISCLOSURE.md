@@ -18,9 +18,11 @@
 In accordance with **AUT** academic integrity guidelines, generative AI tools were used during the development of this prototype as follows:
 
 * **Tools Used:**
-  * **Google Antigravity (AGY):** Powered by Google Gemini models.
-  * **Google NotebookLM:** Used for research synthesis and infographic generation.
+  * **Google Gemini:** Used for general conceptual research, deepening domain understanding, and exploring multi-agent AI design patterns and industry best practices.
+  * **Google NotebookLM:** Used for structured research synthesis across course and academic literature, and for infographic generation.
+  * **Google Antigravity (AGY):** Powered by Google Gemini models; used for agentic development, prototyping, documentation, and deployment.
 * **Scope of Use:**
+  * Using **Google Gemini** for exploratory research on multi-agent orchestration concepts, enterprise governance patterns, architectural trade-offs, and software engineering best practices to validate and refine design thinking.
   * Using **Google NotebookLM** to synthesize course and research literature and to generate visual infographics (including the hero conceptual diagram in `hero.jpg`).
   * Assisting with drafting and refining declarative agent specifications (`AGENTS.md`, `.antigravity/agents/*.md`, and `batch-deal-validator/SKILL.md`).
   * Generating boilerplate and iterating on the Python CSV sanitization/export CLI (`csv_processor.py`) and synthetic benchmark suites (`data/inputs/test_deals.csv`, `data/inputs/test_deals_large.csv`).
