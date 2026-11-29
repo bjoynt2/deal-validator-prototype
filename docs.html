@@ -283,10 +283,23 @@
       color: #00e5b0;
     }
 
+    .clone-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+    }
+    html.light .clone-box {
+      background: #f1f5f9;
+      color: #0f172a;
+      border: 1px solid rgba(15, 23, 42, 0.16);
+    }
+
     html.light .text-white { color: #0f172a !important; }
     html.light .text-slate-200 { color: #1e293b !important; }
     html.light .text-slate-300 { color: #334155 !important; }
     html.light .text-slate-400 { color: #475569 !important; }
+    html.light .text-emeraldGlow { color: #047857 !important; }
+    html.light .text-cyanGlow { color: #0369a1 !important; }
     html.light .bg-surface { background-color: #ffffff !important; }
     html.light .border-slate-700, html.light .border-slate-800 { border-color: rgba(15, 23, 42, 0.14) !important; }
   </style>
@@ -365,8 +378,9 @@
             <p class="text-xs text-slate-400 leading-relaxed">
               Clone or download the full Multi-Agent Deal Validator codebase, test suites, and Python CLI.
             </p>
-            <div class="rounded-lg border border-slate-700/80 bg-obsidian/90 px-2.5 py-2 font-mono text-[11px] text-slate-300 overflow-x-auto select-all">
-              git clone https://github.com/bjoynt2/deal-validator-prototype.git
+            <div class="clone-box flex items-center justify-between gap-2 rounded-lg px-2.5 py-2 font-mono text-[11px]">
+              <code class="overflow-x-auto whitespace-nowrap select-all">git clone https://github.com/bjoynt2/deal-validator-prototype.git</code>
+              <button type="button" onclick="copyCloneCmd(this)" class="shrink-0 rounded border border-slate-500/40 px-2 py-0.5 text-[10px] font-semibold hover:border-emeraldGlow hover:text-emeraldGlow transition-colors cursor-pointer">Copy</button>
             </div>
             <div class="flex flex-col gap-2 pt-1">
               <a href="https://github.com/bjoynt2/deal-validator-prototype/archive/refs/heads/main.zip" class="inline-flex items-center justify-center gap-1.5 rounded-lg bg-emeraldGlow/15 border border-emeraldGlow/40 px-3 py-2 text-xs font-semibold text-emeraldGlow hover:bg-emeraldGlow/25 transition-colors">
@@ -396,6 +410,13 @@
   <script>
     const REPO_URL = 'https://github.com/bjoynt2/deal-validator-prototype';
     const ALLOWED_EXTS = ['.md', '.txt'];
+
+    function copyCloneCmd(btn) {
+      navigator.clipboard.writeText('git clone https://github.com/bjoynt2/deal-validator-prototype.git').then(() => {
+        btn.textContent = 'Copied!';
+        setTimeout(() => { btn.textContent = 'Copy'; }, 1400);
+      });
+    }
 
     function syncThemeIcons() {
       const isLight = document.documentElement.classList.contains('light');

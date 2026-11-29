@@ -652,10 +652,10 @@
 <body class="antialiased selection:bg-emeraldGlow/30 selection:text-white">
 
   <!-- ================= STICKY NAVIGATION ================= -->
-  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-obsidian/80 backdrop-blur-xl">
-    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
-      <a href="#top" class="flex items-center gap-3 group">
-        <div class="relative flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-emeraldGlow/20 to-cyanGlow/20 border border-emeraldGlow/40 shadow-glow-emerald">
+  <header class="sticky top-0 z-40 border-b border-slate-800/70 bg-obsidian/85 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-6 px-4 py-3.5 sm:px-6 lg:px-8">
+      <a href="#top" class="flex items-center gap-3 shrink-0 group">
+        <div class="relative flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-emeraldGlow/20 to-cyanGlow/20 border border-emeraldGlow/40">
           <svg class="h-5 w-5 text-emeraldGlow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="12" cy="5" r="2.5"></circle>
             <circle cx="5" cy="18" r="2.5"></circle>
@@ -663,60 +663,34 @@
             <path d="M10.5 7.2L6.5 15.8M13.5 7.2L17.5 15.8M7.5 18H16.5" stroke-linecap="round"></path>
           </svg>
         </div>
-        <div>
-          <div class="flex items-center gap-2">
-            <span class="text-sm font-bold tracking-tight text-white">Deal Validator</span>
-            <span class="hidden sm:inline-flex items-center rounded-full bg-emeraldGlow/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-emeraldGlow border border-emeraldGlow/30">115/115 PASS</span>
-          </div>
+        <div class="leading-tight">
+          <div class="text-sm font-bold tracking-tight text-white group-hover:text-emeraldGlow transition-colors">Deal Validator</div>
           <p class="text-[11px] text-slate-400">Multi-Agent Governance Protocol</p>
         </div>
       </a>
 
-      <nav class="hidden md:flex items-center gap-6 text-xs font-medium text-slate-300">
-        <a href="#simulator" class="hover:text-emeraldGlow transition-colors">Topology Simulator</a>
-        <a href="#architecture" class="hover:text-emeraldGlow transition-colors">Architecture</a>
-        <a href="#diagrams" class="hover:text-emeraldGlow transition-colors">Diagrams</a>
-        <a href="#policy" class="hover:text-emeraldGlow transition-colors">Policy Matrix</a>
-        <a href="#suites" class="hover:text-emeraldGlow transition-colors">Test Suites</a>
-        <a href="#quickstart" class="hover:text-emeraldGlow transition-colors">Quick Start</a>
-        <a href="docs.html?file=README.md" class="hover:text-emeraldGlow transition-colors">README</a>
+      <nav class="hidden md:flex items-center gap-7 text-[13px] font-medium text-slate-300" aria-label="Primary navigation">
+        <a href="#simulator" class="whitespace-nowrap hover:text-emeraldGlow transition-colors">Topology Simulator</a>
+        <a href="#architecture" class="whitespace-nowrap hover:text-emeraldGlow transition-colors">Architecture</a>
+        <a href="#diagrams" class="whitespace-nowrap hover:text-emeraldGlow transition-colors">Diagrams</a>
+        <a href="#policy" class="whitespace-nowrap hover:text-emeraldGlow transition-colors">Policy Matrix</a>
+        <a href="#suites" class="whitespace-nowrap hover:text-emeraldGlow transition-colors">Test Suites</a>
+        <a href="#quickstart" class="whitespace-nowrap hover:text-emeraldGlow transition-colors">Quick Start</a>
+        <a href="docs.html?file=README.md" class="whitespace-nowrap hover:text-emeraldGlow transition-colors">README</a>
       </nav>
 
-      <div class="flex items-center gap-2">
-        <a href="https://github.com/bjoynt2/deal-validator-prototype" target="_blank" rel="noopener" title="View source repository on GitHub" class="hidden sm:inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-surface px-2.5 py-2 text-xs font-semibold text-slate-200 hover:border-cyanGlow/60 hover:text-cyanGlow transition-all">
-          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor">
-            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
-          </svg>
-          <span class="hidden xl:inline">GitHub</span>
-        </a>
-
-        <a href="https://github.com/bjoynt2/deal-validator-prototype/archive/refs/heads/main.zip" title="Download full repository as ZIP" class="hidden sm:inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-surface px-2.5 py-2 text-xs font-semibold text-slate-200 hover:border-emeraldGlow/60 hover:text-emeraldGlow transition-all">
-          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-            <polyline points="7 10 12 15 17 10"/>
-            <line x1="12" y1="15" x2="12" y2="3"/>
-          </svg>
-          <span class="hidden xl:inline">ZIP</span>
-        </a>
-
-        <button id="btn-theme-toggle" onclick="toggleTheme()" aria-label="Switch to light mode" title="Toggle light / dark mode" class="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-surface px-3 py-2 text-xs font-semibold text-slate-200 hover:border-emeraldGlow/60 hover:text-emeraldGlow transition-all cursor-pointer">
+      <div class="flex items-center shrink-0">
+        <button id="btn-theme-toggle" onclick="toggleTheme()" aria-label="Switch to light mode" title="Toggle light / dark mode" class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-700/80 bg-surface/80 text-slate-300 hover:border-emeraldGlow/60 hover:text-emeraldGlow transition-all cursor-pointer">
           <!-- Sun icon (shown in dark mode to switch to light) -->
-          <svg id="icon-theme-sun" class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg id="icon-theme-sun" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="4"></circle>
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
           </svg>
           <!-- Moon icon (shown in light mode to switch to dark) -->
-          <svg id="icon-theme-moon" class="hidden h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg id="icon-theme-moon" class="hidden h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
-          <span id="theme-toggle-label" class="hidden sm:inline">Light</span>
-        </button>
-
-        <button onclick="openSimulatorFullscreen()" class="inline-flex items-center gap-2 rounded-lg bg-emeraldGlow px-3.5 py-2 text-xs font-bold text-obsidian shadow-glow-emerald hover:bg-emerald-300 transition-all cursor-pointer">
-          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
-            <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-          <span>Full-Screen Simulator</span>
+          <span id="theme-toggle-label" class="sr-only">Light</span>
         </button>
       </div>
     </div>
