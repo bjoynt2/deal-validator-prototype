@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>System Component Architecture · Multi-Agent Deal Validator</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f5f5f5;
+      --color-ink:     #2d3142;
+      --color-muted:   #4f5d75;
+      --color-accent:  #bf4520;
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', 'Noto Serif', 'Noto Serif KR', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+
+    .frame { max-width: 1280px; width: 100%; min-width: 0; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+
+    svg { width: 100%; min-width: 1280px; display: block; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Architecture · Multi-Agent Deal Validator</p>
+    <h1>System component architecture</h1>
+
+    <div class="diagram-container">
+      <svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="system-architecture-title system-architecture-desc">
+        <title id="system-architecture-title">System component architecture</title>
+        <desc id="system-architecture-desc">Component architecture showing ingestion and orchestration in the control plane, isolated specialist agents behind a zero-leakage context boundary, and deterministic CSV export and append-only audit logging.</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/>
+          </marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#bf4520"/>
+          </marker>
+          <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/>
+          </marker>
+        </defs>
+
+        <!-- Clean editorial paper background -->
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+
+        <!-- ===============================================================
+             3 FLAT ZONES (drawn before arrows and nodes)
+             =============================================================== -->
+        <!-- Zone 1: Ingestion & Control Plane -->
+        <rect x="40" y="56" width="452" height="460" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+        <rect x="64" y="60" width="184" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="156" y="69" fill="#5a6580" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.14em">1 · INGESTION &amp; CONTROL PLANE</text>
+
+        <!-- Zone 2: Isolated Specialist Agents (trust / context isolation boundary) -->
+        <rect x="556" y="56" width="308" height="460" rx="8" fill="rgba(191,69,32,0.03)" stroke="rgba(191,69,32,0.40)" stroke-width="1" stroke-dasharray="4,4"/>
+        <rect x="608" y="60" width="204" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="710" y="69" fill="#5a6580" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.14em">2 · ISOLATED SPECIALIST AGENTS</text>
+
+        <!-- Zone 3: Persistence & Observability -->
+        <rect x="924" y="56" width="316" height="460" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+        <rect x="984" y="60" width="196" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="1082" y="69" fill="#5a6580" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.14em">3 · PERSISTENCE &amp; OBSERVABILITY</text>
+
+        <!-- ===============================================================
+             ARROWS (drawn before boxes; 12 arrows, zero crossings)
+             =============================================================== -->
+
+        <!-- 1. Deal Inputs -> Orchestrator (Inline direct prompt) -->
+        <path d="M 224,136 H 384 Q 392,136 392,144 V 184" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+        <!-- 2. Deal Inputs -> csv_processor.py prepare (Batch CSV) -->
+        <line x1="144" y1="168" x2="144" y2="264" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+        <!-- 3. csv_processor.py prepare -> Orchestrator (Sanitized valid + invalid JSON) -->
+        <path d="M 224,296 H 336 Q 344,296 344,288 V 248" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+        <!-- 4. Orchestrator -> @pricing-specialist (Parallel isolated fan-out port 1) -->
+        <path d="M 472,200 H 504 Q 512,200 512,192 V 144 Q 512,136 520,136 H 588" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+        <!-- 5. Orchestrator -> @risk-auditor (Parallel isolated fan-out port 2) -->
+        <path d="M 472,216 H 524 Q 532,216 532,224 V 288 Q 532,296 540,296 H 588" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+        <!-- 6. Orchestrator -> @conflict-arbiter (Conflict / mid-band escalation port 3) -->
+        <path d="M 472,232 H 500 Q 508,232 508,240 V 440 Q 508,448 516,448 H 588" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+        <!-- 7. Orchestrator -> §5 Policy Reflection (Verify collected 5-field blocks) -->
+        <line x1="440" y1="248" x2="440" y2="424" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+        <!-- 8. @conflict-arbiter -> §5 Policy Reflection (5-field binding ruling return) -->
+        <line x1="588" y1="472" x2="472" y2="472" stroke="#4f5d75" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+
+        <!-- 9. §5 Policy Reflection -> Orchestrator (Corrective retry <= 2 any worker) -->
+        <line x1="392" y1="424" x2="392" y2="248" stroke="#4f5d75" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+
+        <!-- 10. §5 Policy Reflection -> csv_processor.py export (Verified batch results JSON) -->
+        <path d="M 424,488 V 540 Q 424,548 432,548 H 888 Q 896,548 896,540 V 224 Q 896,216 904,216 H 960" fill="none" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+
+        <!-- 11. §5 Policy Reflection -> Audit Log & Verdict (Inline trace & binding summary) -->
+        <path d="M 360,488 V 568 Q 360,576 368,576 H 1072 Q 1080,576 1080,568 V 488" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+        <!-- 12. csv_processor.py export -> Audit Log & Verdict (Batch audit & PASS/FAIL summary) -->
+        <line x1="1080" y1="248" x2="1080" y2="424" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+        <!-- ===============================================================
+             ARROW LABELS (opaque #f5f5f5 mask, exact 8px gap from stroke)
+             =============================================================== -->
+        <!-- INLINE -->
+        <rect x="280" y="116" width="48" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="304" y="125" fill="#5a6580" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">INLINE</text>
+
+        <!-- BATCH CSV -->
+        <rect x="152" y="212" width="68" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="186" y="221" fill="#5a6580" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">BATCH CSV</text>
+
+        <!-- RAW PAYLOAD -->
+        <rect x="240" y="276" width="80" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="280" y="285" fill="#5a6580" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">RAW PAYLOAD</text>
+
+        <!-- FAN-OUT -->
+        <rect x="524" y="116" width="56" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="552" y="125" fill="#5a6580" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">FAN-OUT</text>
+
+        <!-- PARALLEL -->
+        <rect x="524" y="304" width="60" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="554" y="313" fill="#5a6580" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">PARALLEL</text>
+
+        <!-- ESCALATE -->
+        <rect x="520" y="428" width="60" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="550" y="437" fill="#5a6580" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">ESCALATE</text>
+
+        <!-- RULING -->
+        <rect x="504" y="480" width="48" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="528" y="489" fill="#5a6580" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">RULING</text>
+
+        <!-- VERIFY -->
+        <rect x="448" y="344" width="44" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="470" y="353" fill="#5a6580" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">VERIFY</text>
+
+        <!-- RETRY <= 2 -->
+        <rect x="308" y="344" width="76" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="346" y="353" fill="#5a6580" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">RETRY &lt;= 2</text>
+
+        <!-- BATCH JSON -->
+        <rect x="672" y="528" width="76" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="710" y="537" fill="#2e5aa8" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">BATCH JSON</text>
+
+        <!-- INLINE TRACE -->
+        <rect x="668" y="584" width="84" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="710" y="593" fill="#5a6580" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">INLINE TRACE</text>
+
+        <!-- LOG + SUMMARY -->
+        <rect x="1088" y="328" width="92" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="1134" y="337" fill="#5a6580" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">LOG + SUMMARY</text>
+
+        <!-- ===============================================================
+             NODES (9 nodes, opaque paper mask + styled rect + type tag)
+             =============================================================== -->
+
+        <!-- 1. Input: Deal Inputs -->
+        <rect x="64" y="104" width="160" height="64" rx="6" fill="#f5f5f5"/>
+        <rect x="64" y="104" width="160" height="64" rx="6" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/>
+        <rect x="72" y="112" width="28" height="12" rx="2" fill="transparent" stroke="rgba(90,101,128,0.40)" stroke-width="0.8"/>
+        <text x="86" y="121" fill="#5a6580" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">IN</text>
+        <text x="144" y="140" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Deal Inputs</text>
+        <text x="144" y="156" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">prompt · inputs/*.csv</text>
+
+        <!-- 2. Backend: csv_processor.py (prepare) -->
+        <rect x="64" y="264" width="160" height="64" rx="6" fill="#f5f5f5"/>
+        <rect x="64" y="264" width="160" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <rect x="72" y="272" width="28" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+        <text x="86" y="281" fill="#2d3142" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">CLI</text>
+        <text x="144" y="300" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">csv_processor.py</text>
+        <text x="144" y="316" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">prepare · isolate errs</text>
+
+        <!-- 3. Focal Coral #1: Orchestrator -->
+        <rect x="312" y="184" width="160" height="64" rx="6" fill="#f5f5f5"/>
+        <rect x="312" y="184" width="160" height="64" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+        <rect x="320" y="192" width="32" height="12" rx="2" fill="transparent" stroke="rgba(191,69,32,0.50)" stroke-width="0.8"/>
+        <text x="336" y="201" fill="#bf4520" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">CTRL</text>
+        <text x="392" y="220" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Orchestrator</text>
+        <text x="392" y="236" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">AGENTS.md · retry &lt;= 2</text>
+
+        <!-- 4. Backend: §5 Policy Reflection -->
+        <rect x="312" y="424" width="160" height="64" rx="6" fill="#f5f5f5"/>
+        <rect x="312" y="424" width="160" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <rect x="320" y="432" width="32" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+        <text x="336" y="441" fill="#2d3142" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">GATE</text>
+        <text x="392" y="460" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">§5 Policy Reflection</text>
+        <text x="392" y="476" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">tier · band · cap audit</text>
+
+        <!-- 5. Backend: @pricing-specialist -->
+        <rect x="588" y="104" width="244" height="64" rx="6" fill="#f5f5f5"/>
+        <rect x="588" y="104" width="244" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <rect x="596" y="112" width="36" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+        <text x="614" y="121" fill="#2d3142" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">AGENT</text>
+        <text x="710" y="140" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">@pricing-specialist</text>
+        <text x="710" y="156" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">&lt;=$100k (5%) · &gt;$100k (25%)</text>
+
+        <!-- 6. Backend: @risk-auditor -->
+        <rect x="588" y="264" width="244" height="64" rx="6" fill="#f5f5f5"/>
+        <rect x="588" y="264" width="244" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <rect x="596" y="272" width="36" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+        <text x="614" y="281" fill="#2d3142" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">AGENT</text>
+        <text x="710" y="300" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">@risk-auditor</text>
+        <text x="710" y="316" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">score &lt;40 · 40-85 · &gt;85 · 100</text>
+
+        <!-- 7. Focal Coral #2: @conflict-arbiter -->
+        <rect x="588" y="424" width="244" height="64" rx="6" fill="#f5f5f5"/>
+        <rect x="588" y="424" width="244" height="64" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+        <rect x="596" y="432" width="28" height="12" rx="2" fill="transparent" stroke="rgba(191,69,32,0.50)" stroke-width="0.8"/>
+        <text x="610" y="441" fill="#bf4520" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">GOV</text>
+        <text x="710" y="460" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">@conflict-arbiter</text>
+        <text x="710" y="476" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">veto 100 · 10% cap · wire+KYC</text>
+
+        <!-- 8. Backend: csv_processor.py (export) -->
+        <rect x="960" y="184" width="240" height="64" rx="6" fill="#f5f5f5"/>
+        <rect x="960" y="184" width="240" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <rect x="968" y="192" width="28" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+        <text x="982" y="201" fill="#2d3142" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">CLI</text>
+        <text x="1080" y="220" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">csv_processor.py export</text>
+        <text x="1080" y="236" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">validation_results.csv · PASS/FAIL</text>
+
+        <!-- 9. Store: Audit Log & Summary -->
+        <rect x="960" y="424" width="240" height="64" rx="6" fill="#f5f5f5"/>
+        <rect x="960" y="424" width="240" height="64" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+        <rect x="968" y="432" width="28" height="12" rx="2" fill="transparent" stroke="rgba(79,93,117,0.50)" stroke-width="0.8"/>
+        <text x="982" y="441" fill="#4f5d75" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">LOG</text>
+        <text x="1080" y="460" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Audit Trail &amp; Verdict</text>
+        <text x="1080" y="476" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">deal-validator-log.txt · chat</text>
+
+        <!-- ===============================================================
+             EDITORIAL CALLOUT (1 of max 2, in clear margin)
+             =============================================================== -->
+        <text x="710" y="36" fill="#2d3142" font-size="14" font-style="italic" font-family="'Instrument Serif', 'Noto Serif', serif" text-anchor="middle">zero worker-to-worker debate · raw payload only</text>
+
+        <!-- ===============================================================
+             LEGEND STRIP
+             =============================================================== -->
+        <line x1="40" y1="628" x2="1240" y2="628" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+        <text x="40" y="648" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LEGEND</text>
+
+        <rect x="40" y="668" width="14" height="10" rx="2" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+        <text x="60" y="677" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Focal control / governance</text>
+
+        <rect x="240" y="668" width="14" height="10" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="260" y="677" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Agent / CLI service</text>
+
+        <rect x="400" y="668" width="14" height="10" rx="2" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+        <text x="420" y="677" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Audit store</text>
+
+        <rect x="520" y="668" width="14" height="10" rx="2" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/>
+        <text x="540" y="677" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Input</text>
+
+        <rect x="604" y="668" width="14" height="10" rx="2" fill="rgba(191,69,32,0.03)" stroke="rgba(191,69,32,0.40)" stroke-width="1" stroke-dasharray="3,2"/>
+        <text x="624" y="677" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Context isolation zone</text>
+
+        <line x1="788" y1="674" x2="816" y2="674" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <text x="824" y="677" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Internal dispatch</text>
+
+        <line x1="956" y1="674" x2="984" y2="674" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+        <text x="992" y="677" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Batch CLI handoff</text>
+
+        <line x1="1124" y1="674" x2="1152" y2="674" stroke="#4f5d75" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+        <text x="1160" y="677" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Return / retry</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

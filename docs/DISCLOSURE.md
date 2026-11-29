@@ -1,0 +1,34 @@
+# Attribution & Academic Integrity Disclosure
+
+## Architecture & Frameworks
+
+* **Core Design:** The multi-agent topology, context-isolation boundaries, deterministic arbitration policy, §5 policy self-reflection loop, and row-level fault-isolation architecture for the **Multi-Agent Deal Validator** were designed and directed by **Brian Joynt** for **ONARIT804 — Master of Applied AI**.
+* **Platform, Frameworks & Libraries:**
+  * **Multi-Agent Orchestration Runtime:** Google Antigravity IDE / CLI (declarative Orchestrator rules in `AGENTS.md`, isolated subagent specifications under `.antigravity/agents/`, and procedural batch skill under `.agents/skills/batch-deal-validator/`), powered by **Google Gemini** models.
+  * **Deterministic Ingestion & Audit CLI:** Python 3.10+ Standard Library only (`csv_processor.py` — zero third-party dependencies).
+  * **Interactive Topology Simulator & Diagrams:** Standalone HTML5, vanilla JavaScript (ES6+), inline SVG, and Tailwind CSS Play CDN (`index.html`), alongside editorial HTML/SVG architecture blueprints (`docs/diagrams/`).
+* **External References & Architectural Patterns:**
+  * Parallel fan-out/fan-in orchestration, role specialization, and bounded routing patterns were informed by Anthropic's *Building Effective Agents* (2024) and classic distributed messaging patterns (Hohpe & Woolf, *Enterprise Integration Patterns*, 2003 — Scatter-Gather, Correlation Identifier, and Dead-Letter fault isolation).
+  * Post-hoc invariant auditing (§5 Policy & Consistency Reflection Loop) adapts iterative self-verification principles from Shinn et al., *Reflexion: Language Agents with Verbal Reinforcement Learning* (2023).
+
+---
+
+## Generative AI Assistance Disclosure
+
+In accordance with **AUT** academic integrity guidelines, generative AI tools were used during the development of this prototype as follows:
+
+* **Tool Used:** Google Antigravity (powered by Google Gemini models).
+* **Scope of Use:**
+  * Assisting with drafting and refining declarative agent specifications (`AGENTS.md`, `.antigravity/agents/*.md`, and `batch-deal-validator/SKILL.md`).
+  * Generating boilerplate and iterating on the Python CSV sanitization/export CLI (`csv_processor.py`) and synthetic benchmark suites (`data/inputs/test_deals.csv`, `data/inputs/test_deals_large.csv`).
+  * Building and refining the interactive Live Multi-Agent Topology Simulator (`index.html`), architecture diagrams (`docs/diagrams/`), and technical documentation (`README.md`, `docs/ARCHITECTURE.md`).
+  * Debugging syntax, improving UI layout/accessibility (dark & light mode contrast, SVG connector rendering), and polishing documentation phrasing.
+* **Author Direction & Verification:**
+  * All core architectural decisions, business rules (pricing tier boundaries, risk-score bands, hard-stop sanctions vetoes, discount caps, upfront wire/KYC controls, and zero-leakage context isolation), and presentation requirements were specified, reviewed, and approved by the author.
+  * All AI-assisted code, prompts, and simulator logic were tested and verified by the author—achieving **15/15 PASS** on the functional edge-case suite (`test_deals.csv`) and **100/100 PASS** on the scale stress suite (`test_deals_large.csv`), with correlated audit traces logged in `logs/deal-validator-log.txt`.
+
+---
+
+## Assessment Scope Disclaimer
+
+> **Note:** As a proof-of-concept tailored to ONARIT804 assessment parameters, this system represents a simplified governance model operating on synthetic deal data, local CSV/text-log persistence, and a deterministic browser-based topology simulator. Production enterprise deployment would require authenticated CRM/ERP integrations, live third-party KYC and international sanctions/PEP screening APIs, tamper-evident cryptographic audit storage, role-based access control (RBAC), and formal legal/compliance sign-off.

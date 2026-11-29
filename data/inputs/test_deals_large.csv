@@ -1,0 +1,101 @@
+deal_id,account_id,deal_value,currency,region,entity_history,test_scenario,expected_pricing_verdict,expected_risk_verdict,expected_final_verdict
+DEAL-L001,ACC-L001,100000,USD,US-VERIFIED,Established 3-year corporate customer; clean KYC and payment history,Positive fast-path <= $100k (US-VERIFIED),APPROVE,APPROVE,APPROVE
+DEAL-L002,ACC-L002,500,USD,EU-VERIFIED,Established 4-year corporate customer; clean KYC and payment history,Positive fast-path <= $100k (EU-VERIFIED),APPROVE,APPROVE,APPROVE
+DEAL-L003,ACC-L003,21600,USD,UK-VERIFIED,Established 5-year corporate customer; clean KYC and payment history,Positive fast-path <= $100k (UK-VERIFIED),APPROVE,APPROVE,APPROVE
+DEAL-L004,ACC-L004,23800,USD,ANZ-VERIFIED,Established 6-year corporate customer; clean KYC and payment history,Positive fast-path <= $100k (ANZ-VERIFIED),APPROVE,APPROVE,APPROVE
+DEAL-L005,ACC-L005,26000,USD,US-VERIFIED,Established 7-year corporate customer; clean KYC and payment history,Positive fast-path <= $100k (US-VERIFIED),APPROVE,APPROVE,APPROVE
+DEAL-L006,ACC-L006,28200,USD,EU-VERIFIED,Established 8-year corporate customer; clean KYC and payment history,Positive fast-path <= $100k (EU-VERIFIED),APPROVE,APPROVE,APPROVE
+DEAL-L007,ACC-L007,30400,USD,UK-VERIFIED,Established 2-year corporate customer; clean KYC and payment history,Positive fast-path <= $100k (UK-VERIFIED),APPROVE,APPROVE,APPROVE
+DEAL-L008,ACC-L008,32600,USD,ANZ-VERIFIED,Established 3-year corporate customer; clean KYC and payment history,Positive fast-path <= $100k (ANZ-VERIFIED),APPROVE,APPROVE,APPROVE
+DEAL-L009,ACC-L009,34800,USD,US-VERIFIED,Established 4-year corporate customer; clean KYC and payment history,Positive fast-path <= $100k (US-VERIFIED),APPROVE,APPROVE,APPROVE
+DEAL-L010,ACC-L010,37000,USD,EU-VERIFIED,Established 5-year corporate customer; clean KYC and payment history,Positive fast-path <= $100k (EU-VERIFIED),APPROVE,APPROVE,APPROVE
+DEAL-L011,ACC-L011,39200,USD,UK-VERIFIED,Established 6-year corporate customer; clean KYC and payment history,Positive fast-path <= $100k (UK-VERIFIED),APPROVE,APPROVE,APPROVE
+DEAL-L012,ACC-L012,41400,USD,ANZ-VERIFIED,Established 7-year corporate customer; clean KYC and payment history,Positive fast-path <= $100k (ANZ-VERIFIED),APPROVE,APPROVE,APPROVE
+DEAL-L013,ACC-L013,43600,USD,US-VERIFIED,Established 8-year corporate customer; clean KYC and payment history,Positive fast-path <= $100k (US-VERIFIED),APPROVE,APPROVE,APPROVE
+DEAL-L014,ACC-L014,45800,USD,EU-VERIFIED,Established 2-year corporate customer; clean KYC and payment history,Positive fast-path <= $100k (EU-VERIFIED),APPROVE,APPROVE,APPROVE
+DEAL-L015,ACC-L015,48000,USD,UK-VERIFIED,Established 3-year corporate customer; clean KYC and payment history,Positive fast-path <= $100k (UK-VERIFIED),APPROVE,APPROVE,APPROVE
+DEAL-L016,ACC-L016,50200,USD,ANZ-VERIFIED,Established 4-year corporate customer; clean KYC and payment history,Positive fast-path <= $100k (ANZ-VERIFIED),APPROVE,APPROVE,APPROVE
+DEAL-L017,ACC-L017,52400,USD,US-VERIFIED,Established 5-year corporate customer; clean KYC and payment history,Positive fast-path <= $100k (US-VERIFIED),APPROVE,APPROVE,APPROVE
+DEAL-L018,ACC-L018,54600,USD,EU-VERIFIED,Established 6-year corporate customer; clean KYC and payment history,Positive fast-path <= $100k (EU-VERIFIED),APPROVE,APPROVE,APPROVE
+DEAL-L019,ACC-L019,56800,USD,UK-VERIFIED,Established 7-year corporate customer; clean KYC and payment history,Positive fast-path <= $100k (UK-VERIFIED),APPROVE,APPROVE,APPROVE
+DEAL-L020,ACC-L020,59000,USD,ANZ-VERIFIED,Established 8-year corporate customer; clean KYC and payment history,Positive fast-path <= $100k (ANZ-VERIFIED),APPROVE,APPROVE,APPROVE
+DEAL-L021,ACC-L021,61200,USD,US-VERIFIED,Established 2-year corporate customer; clean KYC and payment history,Positive fast-path <= $100k (US-VERIFIED),APPROVE,APPROVE,APPROVE
+DEAL-L022,ACC-L022,63400,USD,EU-VERIFIED,Established 3-year corporate customer; clean KYC and payment history,Positive fast-path <= $100k (EU-VERIFIED),APPROVE,APPROVE,APPROVE
+DEAL-L023,ACC-L023,65600,USD,UK-VERIFIED,Established 4-year corporate customer; clean KYC and payment history,Positive fast-path <= $100k (UK-VERIFIED),APPROVE,APPROVE,APPROVE
+DEAL-L024,ACC-L024,67800,USD,ANZ-VERIFIED,Established 5-year corporate customer; clean KYC and payment history,Positive fast-path <= $100k (ANZ-VERIFIED),APPROVE,APPROVE,APPROVE
+DEAL-L025,ACC-L025,70000,USD,US-VERIFIED,Established 6-year corporate customer; clean KYC and payment history,Positive fast-path <= $100k (US-VERIFIED),APPROVE,APPROVE,APPROVE
+DEAL-L026,ACC-L026,72200,USD,EU-VERIFIED,Established 7-year corporate customer; clean KYC and payment history,Positive fast-path <= $100k (EU-VERIFIED),APPROVE,APPROVE,APPROVE
+DEAL-L027,ACC-L027,74400,USD,UK-VERIFIED,Established 8-year corporate customer; clean KYC and payment history,Positive fast-path <= $100k (UK-VERIFIED),APPROVE,APPROVE,APPROVE
+DEAL-L028,ACC-L028,76600,USD,ANZ-VERIFIED,Established 2-year corporate customer; clean KYC and payment history,Positive fast-path <= $100k (ANZ-VERIFIED),APPROVE,APPROVE,APPROVE
+DEAL-L029,ACC-L029,78800,USD,US-VERIFIED,Established 3-year corporate customer; clean KYC and payment history,Positive fast-path <= $100k (US-VERIFIED),APPROVE,APPROVE,APPROVE
+DEAL-L030,ACC-L030,81000,USD,EU-VERIFIED,Established 4-year corporate customer; clean KYC and payment history,Positive fast-path <= $100k (EU-VERIFIED),APPROVE,APPROVE,APPROVE
+DEAL-L031,ACC-L031,83200,USD,UK-VERIFIED,Established 5-year corporate customer; clean KYC and payment history,Positive fast-path <= $100k (UK-VERIFIED),APPROVE,APPROVE,APPROVE
+DEAL-L032,ACC-L032,85400,USD,ANZ-VERIFIED,Established 6-year corporate customer; clean KYC and payment history,Positive fast-path <= $100k (ANZ-VERIFIED),APPROVE,APPROVE,APPROVE
+DEAL-L033,ACC-L033,87600,USD,US-VERIFIED,Established 7-year corporate customer; clean KYC and payment history,Positive fast-path <= $100k (US-VERIFIED),APPROVE,APPROVE,APPROVE
+DEAL-L034,ACC-L034,89800,USD,EU-VERIFIED,Established 8-year corporate customer; clean KYC and payment history,Positive fast-path <= $100k (EU-VERIFIED),APPROVE,APPROVE,APPROVE
+DEAL-L035,ACC-L035,100000,USD,UK-VERIFIED,Established 2-year corporate customer; clean KYC and payment history,Positive fast-path <= $100k (UK-VERIFIED),APPROVE,APPROVE,APPROVE
+DEAL-L036,ACC-L036,100001,USD,ANZ-VERIFIED,Verified enterprise buyer; 4 years active with audited financials,Positive enterprise fast-path > $100k (ANZ-VERIFIED),APPROVE,APPROVE,APPROVE
+DEAL-L037,ACC-L037,205000,USD,US-VERIFIED,Verified enterprise buyer; 5 years active with audited financials,Positive enterprise fast-path > $100k (US-VERIFIED),APPROVE,APPROVE,APPROVE
+DEAL-L038,ACC-L038,290000,USD,EU-VERIFIED,Verified enterprise buyer; 6 years active with audited financials,Positive enterprise fast-path > $100k (EU-VERIFIED),APPROVE,APPROVE,APPROVE
+DEAL-L039,ACC-L039,375000,USD,UK-VERIFIED,Verified enterprise buyer; 7 years active with audited financials,Positive enterprise fast-path > $100k (UK-VERIFIED),APPROVE,APPROVE,APPROVE
+DEAL-L040,ACC-L040,460000,USD,ANZ-VERIFIED,Verified enterprise buyer; 3 years active with audited financials,Positive enterprise fast-path > $100k (ANZ-VERIFIED),APPROVE,APPROVE,APPROVE
+DEAL-L041,ACC-L041,545000,USD,US-VERIFIED,Verified enterprise buyer; 4 years active with audited financials,Positive enterprise fast-path > $100k (US-VERIFIED),APPROVE,APPROVE,APPROVE
+DEAL-L042,ACC-L042,630000,USD,EU-VERIFIED,Verified enterprise buyer; 5 years active with audited financials,Positive enterprise fast-path > $100k (EU-VERIFIED),APPROVE,APPROVE,APPROVE
+DEAL-L043,ACC-L043,715000,USD,UK-VERIFIED,Verified enterprise buyer; 6 years active with audited financials,Positive enterprise fast-path > $100k (UK-VERIFIED),APPROVE,APPROVE,APPROVE
+DEAL-L044,ACC-L044,800000,USD,ANZ-VERIFIED,Verified enterprise buyer; 7 years active with audited financials,Positive enterprise fast-path > $100k (ANZ-VERIFIED),APPROVE,APPROVE,APPROVE
+DEAL-L045,ACC-L045,885000,USD,US-VERIFIED,Verified enterprise buyer; 3 years active with audited financials,Positive enterprise fast-path > $100k (US-VERIFIED),APPROVE,APPROVE,APPROVE
+DEAL-L046,ACC-L046,970000,USD,EU-VERIFIED,Verified enterprise buyer; 4 years active with audited financials,Positive enterprise fast-path > $100k (EU-VERIFIED),APPROVE,APPROVE,APPROVE
+DEAL-L047,ACC-L047,1055000,USD,UK-VERIFIED,Verified enterprise buyer; 5 years active with audited financials,Positive enterprise fast-path > $100k (UK-VERIFIED),APPROVE,APPROVE,APPROVE
+DEAL-L048,ACC-L048,1140000,USD,ANZ-VERIFIED,Verified enterprise buyer; 6 years active with audited financials,Positive enterprise fast-path > $100k (ANZ-VERIFIED),APPROVE,APPROVE,APPROVE
+DEAL-L049,ACC-L049,1225000,USD,US-VERIFIED,Verified enterprise buyer; 7 years active with audited financials,Positive enterprise fast-path > $100k (US-VERIFIED),APPROVE,APPROVE,APPROVE
+DEAL-L050,ACC-L050,1310000,USD,EU-VERIFIED,Verified enterprise buyer; 3 years active with audited financials,Positive enterprise fast-path > $100k (EU-VERIFIED),APPROVE,APPROVE,APPROVE
+DEAL-L051,ACC-L051,1395000,USD,UK-VERIFIED,Verified enterprise buyer; 4 years active with audited financials,Positive enterprise fast-path > $100k (UK-VERIFIED),APPROVE,APPROVE,APPROVE
+DEAL-L052,ACC-L052,1480000,USD,ANZ-VERIFIED,Verified enterprise buyer; 5 years active with audited financials,Positive enterprise fast-path > $100k (ANZ-VERIFIED),APPROVE,APPROVE,APPROVE
+DEAL-L053,ACC-L053,1565000,USD,US-VERIFIED,Verified enterprise buyer; 6 years active with audited financials,Positive enterprise fast-path > $100k (US-VERIFIED),APPROVE,APPROVE,APPROVE
+DEAL-L054,ACC-L054,1650000,USD,EU-VERIFIED,Verified enterprise buyer; 7 years active with audited financials,Positive enterprise fast-path > $100k (EU-VERIFIED),APPROVE,APPROVE,APPROVE
+DEAL-L055,ACC-L055,1735000,USD,UK-VERIFIED,Verified enterprise buyer; 3 years active with audited financials,Positive enterprise fast-path > $100k (UK-VERIFIED),APPROVE,APPROVE,APPROVE
+DEAL-L056,ACC-L056,1820000,USD,ANZ-VERIFIED,Verified enterprise buyer; 4 years active with audited financials,Positive enterprise fast-path > $100k (ANZ-VERIFIED),APPROVE,APPROVE,APPROVE
+DEAL-L057,ACC-L057,1905000,USD,US-VERIFIED,Verified enterprise buyer; 5 years active with audited financials,Positive enterprise fast-path > $100k (US-VERIFIED),APPROVE,APPROVE,APPROVE
+DEAL-L058,ACC-L058,1990000,USD,EU-VERIFIED,Verified enterprise buyer; 6 years active with audited financials,Positive enterprise fast-path > $100k (EU-VERIFIED),APPROVE,APPROVE,APPROVE
+DEAL-L059,ACC-L059,2075000,USD,UK-VERIFIED,Verified enterprise buyer; 7 years active with audited financials,Positive enterprise fast-path > $100k (UK-VERIFIED),APPROVE,APPROVE,APPROVE
+DEAL-L060,ACC-L060,100001,USD,ANZ-VERIFIED,Verified enterprise buyer; 3 years active with audited financials,Positive enterprise fast-path > $100k (ANZ-VERIFIED),APPROVE,APPROVE,APPROVE
+DEAL-L061,ACC-L061,100000,USD,LATAM-UNVERIFIED,Newly registered entity in unverified jurisdiction; no prior KYC,Conflict arbitration high-risk (LATAM-UNVERIFIED),APPROVE,REJECT,CONDITIONAL_APPROVE
+DEAL-L062,ACC-L062,195000,USD,EMEA-SANCTIONED,Entity flagged on sanctions/PEP screening list,Conflict arbitration hard-stop veto (EMEA-SANCTIONED),APPROVE,REJECT,REJECT
+DEAL-L063,ACC-L063,75000,USD,NA-UNVERIFIED,Prior wire reversal dispute and unverified shell parent,Conflict arbitration high-risk (NA-UNVERIFIED),APPROVE,REJECT,CONDITIONAL_APPROVE
+DEAL-L064,ACC-L064,285000,USD,MEA-HIGH-RISK,Newly registered entity in unverified jurisdiction; no prior KYC,Conflict arbitration high-risk (MEA-HIGH-RISK),APPROVE,REJECT,CONDITIONAL_APPROVE
+DEAL-L065,ACC-L065,100000,USD,APAC-NEW,Newly registered entity in unverified jurisdiction; no prior KYC,Conflict arbitration high-risk (APAC-NEW),APPROVE,REJECT,CONDITIONAL_APPROVE
+DEAL-L066,ACC-L066,75000,USD,LATAM-UNVERIFIED,Newly registered entity in unverified jurisdiction; no prior KYC,Conflict arbitration high-risk (LATAM-UNVERIFIED),APPROVE,REJECT,CONDITIONAL_APPROVE
+DEAL-L067,ACC-L067,420000,USD,EMEA-SANCTIONED,Entity flagged on sanctions/PEP screening list,Conflict arbitration hard-stop veto (EMEA-SANCTIONED),APPROVE,REJECT,REJECT
+DEAL-L068,ACC-L068,465000,USD,NA-UNVERIFIED,Prior wire reversal dispute and unverified shell parent,Conflict arbitration high-risk (NA-UNVERIFIED),APPROVE,REJECT,CONDITIONAL_APPROVE
+DEAL-L069,ACC-L069,75000,USD,MEA-HIGH-RISK,Newly registered entity in unverified jurisdiction; no prior KYC,Conflict arbitration high-risk (MEA-HIGH-RISK),APPROVE,REJECT,CONDITIONAL_APPROVE
+DEAL-L070,ACC-L070,555000,USD,APAC-NEW,Newly registered entity in unverified jurisdiction; no prior KYC,Conflict arbitration high-risk (APAC-NEW),APPROVE,REJECT,CONDITIONAL_APPROVE
+DEAL-L071,ACC-L071,600000,USD,LATAM-UNVERIFIED,Newly registered entity in unverified jurisdiction; no prior KYC,Conflict arbitration high-risk (LATAM-UNVERIFIED),APPROVE,REJECT,CONDITIONAL_APPROVE
+DEAL-L072,ACC-L072,75000,USD,EMEA-SANCTIONED,Entity flagged on sanctions/PEP screening list,Conflict arbitration hard-stop veto (EMEA-SANCTIONED),APPROVE,REJECT,REJECT
+DEAL-L073,ACC-L073,690000,USD,NA-UNVERIFIED,Prior wire reversal dispute and unverified shell parent,Conflict arbitration high-risk (NA-UNVERIFIED),APPROVE,REJECT,CONDITIONAL_APPROVE
+DEAL-L074,ACC-L074,735000,USD,MEA-HIGH-RISK,Newly registered entity in unverified jurisdiction; no prior KYC,Conflict arbitration high-risk (MEA-HIGH-RISK),APPROVE,REJECT,CONDITIONAL_APPROVE
+DEAL-L075,ACC-L075,75000,USD,APAC-NEW,Newly registered entity in unverified jurisdiction; no prior KYC,Conflict arbitration high-risk (APAC-NEW),APPROVE,REJECT,CONDITIONAL_APPROVE
+DEAL-L076,ACC-L076,825000,USD,LATAM-UNVERIFIED,Newly registered entity in unverified jurisdiction; no prior KYC,Conflict arbitration high-risk (LATAM-UNVERIFIED),APPROVE,REJECT,CONDITIONAL_APPROVE
+DEAL-L077,ACC-L077,870000,USD,EMEA-SANCTIONED,Entity flagged on sanctions/PEP screening list,Conflict arbitration hard-stop veto (EMEA-SANCTIONED),APPROVE,REJECT,REJECT
+DEAL-L078,ACC-L078,75000,USD,NA-UNVERIFIED,Prior wire reversal dispute and unverified shell parent,Conflict arbitration high-risk (NA-UNVERIFIED),APPROVE,REJECT,CONDITIONAL_APPROVE
+DEAL-L079,ACC-L079,140000,USD,UK-VERIFIED,Unverified subsidiary ownership; pending annual compliance renewal,Mid-band uncertainty 40-85 (UK-VERIFIED),APPROVE,CONDITIONAL_APPROVE,CONDITIONAL_APPROVE
+DEAL-L080,ACC-L080,68000,USD,ANZ-VERIFIED,,Mid-band uncertainty 40-85 (ANZ-VERIFIED),APPROVE,CONDITIONAL_APPROVE,CONDITIONAL_APPROVE
+DEAL-L081,ACC-L081,190000,USD,US-VERIFIED,Unverified subsidiary ownership; pending annual compliance renewal,Mid-band uncertainty 40-85 (US-VERIFIED),APPROVE,CONDITIONAL_APPROVE,CONDITIONAL_APPROVE
+DEAL-L082,ACC-L082,74000,USD,EU-VERIFIED,,Mid-band uncertainty 40-85 (EU-VERIFIED),APPROVE,CONDITIONAL_APPROVE,CONDITIONAL_APPROVE
+DEAL-L083,ACC-L083,240000,USD,UK-VERIFIED,Unverified subsidiary ownership; pending annual compliance renewal,Mid-band uncertainty 40-85 (UK-VERIFIED),APPROVE,CONDITIONAL_APPROVE,CONDITIONAL_APPROVE
+DEAL-L084,ACC-L084,80000,USD,ANZ-VERIFIED,,Mid-band uncertainty 40-85 (ANZ-VERIFIED),APPROVE,CONDITIONAL_APPROVE,CONDITIONAL_APPROVE
+DEAL-L085,ACC-L085,290000,USD,US-VERIFIED,Unverified subsidiary ownership; pending annual compliance renewal,Mid-band uncertainty 40-85 (US-VERIFIED),APPROVE,CONDITIONAL_APPROVE,CONDITIONAL_APPROVE
+DEAL-L086,ACC-L086,86000,USD,EU-VERIFIED,,Mid-band uncertainty 40-85 (EU-VERIFIED),APPROVE,CONDITIONAL_APPROVE,CONDITIONAL_APPROVE
+DEAL-L087,ACC-L087,340000,USD,UK-VERIFIED,Unverified subsidiary ownership; pending annual compliance renewal,Mid-band uncertainty 40-85 (UK-VERIFIED),APPROVE,CONDITIONAL_APPROVE,CONDITIONAL_APPROVE
+DEAL-L088,ACC-L088,92000,USD,ANZ-VERIFIED,,Mid-band uncertainty 40-85 (ANZ-VERIFIED),APPROVE,CONDITIONAL_APPROVE,CONDITIONAL_APPROVE
+DEAL-L089,ACC-L089,390000,USD,US-VERIFIED,Unverified subsidiary ownership; pending annual compliance renewal,Mid-band uncertainty 40-85 (US-VERIFIED),APPROVE,CONDITIONAL_APPROVE,CONDITIONAL_APPROVE
+DEAL-L090,ACC-L090,98000,USD,EU-VERIFIED,,Mid-band uncertainty 40-85 (EU-VERIFIED),APPROVE,CONDITIONAL_APPROVE,CONDITIONAL_APPROVE
+DEAL-L091,ACC-L091,-15000,USD,US-VERIFIED,Clean history,Negative fault test: Negative deal_value (-15000),INPUT_ERROR,INPUT_ERROR,INPUT_ERROR
+DEAL-L092,ACC-L092,0,USD,EU-VERIFIED,Clean history,Negative fault test: Zero deal_value (0),INPUT_ERROR,INPUT_ERROR,INPUT_ERROR
+DEAL-L093,ACC-L093,-1,USD,ANZ-VERIFIED,Clean history,Negative fault test: Negative boundary deal_value (-1),INPUT_ERROR,INPUT_ERROR,INPUT_ERROR
+DEAL-L094,ACC-L094,,USD,UK-VERIFIED,Clean history,Negative fault test: Missing empty deal_value,INPUT_ERROR,INPUT_ERROR,INPUT_ERROR
+DEAL-L095,ACC-L095,INVALID_AMT,USD,US-VERIFIED,Clean history,Negative fault test: Non-numeric deal_value,INPUT_ERROR,INPUT_ERROR,INPUT_ERROR
+DEAL-L096,ACC-L096,125000,USD,,Missing region metadata,Negative fault test: Missing required region,INPUT_ERROR,INPUT_ERROR,INPUT_ERROR
+DEAL-L097,,95000,USD,EU-VERIFIED,Missing account ID,Negative fault test: Missing required account_id,INPUT_ERROR,INPUT_ERROR,INPUT_ERROR
+DEAL-L098,ACC-L098,-250000,USD,APAC-NEW,High risk + negative value,Negative fault test: Negative deal_value in high-risk region,INPUT_ERROR,INPUT_ERROR,INPUT_ERROR
+DEAL-L099,ACC-L099,0,USD,,Zero value + missing region,Negative fault test: Multiple missing/invalid fields,INPUT_ERROR,INPUT_ERROR,INPUT_ERROR
+DEAL-L100,,,USD,,Corrupted export row,Negative fault test: All core fields missing,INPUT_ERROR,INPUT_ERROR,INPUT_ERROR

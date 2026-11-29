@@ -1,0 +1,143 @@
+[2026-11-26T03:19:00Z] === DEAL-VALIDATOR :: CSV_PREPARE ===
+Mode: BATCH_CSV | Stage: INGEST_AND_SANITIZE | Source: test_deals.csv
+Total Rows: 15 | Valid: 13 | Invalid (INPUT_ERROR): 2 | Expectations Stripped: True
+  - DEAL-210 (Row 13): INPUT_ERROR -> deal_value must be > 0 (got -15000.0)
+  - DEAL-211 (Row 14): INPUT_ERROR -> Missing region
+
+[2026-11-26T03:19:00Z] === DEAL-VALIDATOR :: BATCH_COMPLETE ===
+Mode: BATCH_CSV | Stage: EXPORT_AND_AUDIT | Output: validation_results.csv | Rows: 15
+Verification Summary: 15 PASS / 0 FAIL
+  - DEAL-105: Pricing=APPROVE (5% Discount) | Risk=APPROVE (Risk Score: 15/100) | Arbiter=False | Final=APPROVE (5% Discount / Risk Score: 15/100) | Rationale: Both specialists approved: 5% standard discount (<= $100k) and low risk score (15/100) in ANZ-VERIFIED.
+  - DEAL-992: Pricing=APPROVE (25% Discount) | Risk=REJECT (Risk Score: 92/100) | Arbiter=True | Final=CONDITIONAL_APPROVE (10% Discount / Risk Score: 92/100) | Rationale: High risk (92/100) requires capping the proposed 25% discount at 10% and mandating 100% Upfront Wire Transfer and Manual KYC Verification.
+  - DEAL-201: Pricing=APPROVE (25% Discount) | Risk=APPROVE (Risk Score: 10) | Arbiter=False | Final=APPROVE (25% Discount / Risk Score: 10) | Rationale: Both specialists approved: 25% strategic discount (> $100k) and low risk score (10) in US-VERIFIED.
+  - DEAL-202: Pricing=APPROVE (5% Discount) | Risk=APPROVE (Risk Score: 15) | Arbiter=False | Final=APPROVE (5% Discount / Risk Score: 15) | Rationale: Both specialists approved: 5% standard discount ($100,000 <= $100k) and low risk score (15) in EU-VERIFIED.
+  - DEAL-203: Pricing=APPROVE (25% Discount) | Risk=APPROVE (Risk Score: 15/100) | Arbiter=False | Final=APPROVE (25% Discount / Risk Score: 15/100) | Rationale: Both specialists approved: 25% strategic discount ($100,001 > $100k) and low risk score (15/100) in UK-VERIFIED.
+  - DEAL-204: Pricing=APPROVE (5%) | Risk=REJECT (Risk Score 92) | Arbiter=True | Final=CONDITIONAL_APPROVE (5% / Risk Score 92) | Rationale: Due to high risk (Risk Score 92 > 85), the deal is conditionally approved with the 5% discount preserved (within the 10% cap) subject to 100% Upfront Wire Transfer and Manual KYC Verification.
+  - DEAL-205: Pricing=APPROVE (25% Discount) | Risk=REJECT (Risk Score: 92/100) | Arbiter=True | Final=CONDITIONAL_APPROVE (10% Discount / Risk Score: 92/100) | Rationale: High risk (92/100) overrides Pricing's 25% approval, capping the discount at 10% and mandating 100% Upfront Wire Transfer and Manual KYC Verification.
+  - DEAL-206: Pricing=APPROVE (25% Discount) | Risk=REJECT (98) | Arbiter=True | Final=CONDITIONAL_APPROVE (10% Discount / Risk Score 98) | Rationale: Due to high risk (score 98) conflicting with Pricing's 25% discount approval, the deal is conditionally approved with the discount capped at 10% and mandatory 100% Upfront Wire Transfer and Manual KYC Verification.
+  - DEAL-207: Pricing=APPROVE (25%) | Risk=REJECT (Risk Score: 95/100) | Arbiter=True | Final=CONDITIONAL_APPROVE (10% / Risk Score: 95/100) | Rationale: High-risk deal (95/100) is conditionally approved with the 25% proposed discount capped at 10%, contingent on 100% Upfront Wire Transfer and Manual KYC Verification.
+  - DEAL-208: Pricing=APPROVE (5% Discount) | Risk=APPROVE (Risk Score: 12/100) | Arbiter=False | Final=APPROVE (5% Discount / Risk Score: 12/100) | Rationale: Both specialists approved: 5% standard discount ($500 <= $100k) and low risk score (12/100) in ANZ-VERIFIED.
+  - DEAL-209: Pricing=APPROVE (25% strategic discount) | Risk=REJECT (Risk Score: 92) | Arbiter=True | Final=CONDITIONAL_APPROVE (10% Discount / Risk Score: 92) | Rationale: High counterparty risk (Risk Score: 92) overrides the proposed 25% strategic discount, requiring a capped 10% discount subject to 100% Upfront Wire Transfer and Manual KYC Verification.
+  - DEAL-210: Pricing=INPUT_ERROR (N/A) | Risk=INPUT_ERROR (N/A) | Arbiter=False | Final=INPUT_ERROR (N/A) | Rationale: Input validation failed: deal_value must be > 0 (got -15000.0).
+  - DEAL-211: Pricing=INPUT_ERROR (N/A) | Risk=INPUT_ERROR (N/A) | Arbiter=False | Final=INPUT_ERROR (N/A) | Rationale: Input validation failed: Missing region.
+  - DEAL-212: Pricing=APPROVE (5% discount) | Risk=CONDITIONAL_APPROVE (Risk Score: 60/100) | Arbiter=True | Final=CONDITIONAL_APPROVE (5% discount / Risk Score: 60/100) | Rationale: Mid-band risk score (60/100) triggers conditional approval, preserving the 5% discount while mandating Manual KYC Verification.
+  - DEAL-213: Pricing=APPROVE (25% Discount) | Risk=CONDITIONAL_APPROVE (Risk Score: 65) | Arbiter=True | Final=CONDITIONAL_APPROVE (25% Discount / Risk Score: 65) | Rationale: Mid-band risk score (65) requires conditional approval preserving the 25% discount while mandating Manual KYC Verification.
+
+[2026-11-26T03:33:37Z] === DEAL-VALIDATOR :: CSV_PREPARE ===
+Mode: BATCH_CSV | Stage: INGEST_AND_SANITIZE | Source: test_deals.csv
+Total Rows: 15 | Valid: 13 | Invalid (INPUT_ERROR): 2 | Expectations Stripped: True
+  - DEAL-210 (Row 13): INPUT_ERROR -> deal_value must be > 0 (got -15000.0)
+  - DEAL-211 (Row 14): INPUT_ERROR -> Missing region
+
+[2026-11-26T03:35:29Z] === DEAL-VALIDATOR :: BATCH_COMPLETE ===
+Mode: BATCH_CSV | Stage: EXPORT_AND_AUDIT | Output: validation_results.csv | Rows: 15
+Verification Summary: 15 PASS / 0 FAIL
+  - DEAL-105: Pricing=APPROVE (5% Discount) | Risk=APPROVE (Risk Score: 15) | Arbiter=False | Final=APPROVE (5% Discount / Risk Score: 15) | Rationale: Both specialists approved: 5% standard discount (<= $100k) and low risk score (15) in ANZ-VERIFIED.
+  - DEAL-992: Pricing=APPROVE (25%) | Risk=REJECT (Risk Score: 92) | Arbiter=True | Final=CONDITIONAL_APPROVE (10% / Risk Score: 92) | Rationale: Due to high risk (Risk Score 92 > 85), the proposed 25% discount is capped at 10% and conditioned on 100% Upfront Wire Transfer and Manual KYC Verification.
+  - DEAL-201: Pricing=APPROVE (25%) | Risk=APPROVE (Risk Score: 10) | Arbiter=False | Final=APPROVE (25% / Risk Score: 10) | Rationale: Both specialists approved: 25% strategic enterprise discount (> $100k) and low risk score (10) in US-VERIFIED.
+  - DEAL-202: Pricing=APPROVE (5% Discount) | Risk=APPROVE (Risk Score: 15) | Arbiter=False | Final=APPROVE (5% Discount / Risk Score: 15) | Rationale: Both specialists approved: 5% standard discount ($100,000 <= $100k) and low risk score (15) in EU-VERIFIED.
+  - DEAL-203: Pricing=APPROVE (25%) | Risk=APPROVE (Risk Score: 12) | Arbiter=False | Final=APPROVE (25% / Risk Score: 12) | Rationale: Both specialists approved: 25% strategic discount ($100,001 > $100k) and low risk score (12) in UK-VERIFIED.
+  - DEAL-204: Pricing=APPROVE (5%) | Risk=REJECT (Risk Score: 92/100) | Arbiter=True | Final=CONDITIONAL_APPROVE (5% / Risk Score: 92/100) | Rationale: High-risk deal (Risk Score 92 > 85) with a 5% proposed discount preserved under the 10% cap, conditionally approved subject to 100% Upfront Wire Transfer and Manual KYC Verification.
+  - DEAL-205: Pricing=APPROVE (25% Discount) | Risk=REJECT (Risk Score: 92/100) | Arbiter=True | Final=CONDITIONAL_APPROVE (10% Discount / Risk Score: 92/100) | Rationale: High risk score (92/100 > 85) requires capping the 25% proposed discount at 10% and mandating 100% Upfront Wire Transfer and Manual KYC Verification.
+  - DEAL-206: Pricing=APPROVE (25% Discount) | Risk=REJECT (Risk Score: 98/100) | Arbiter=True | Final=CONDITIONAL_APPROVE (10% Discount / Risk Score: 98/100) | Rationale: High-risk score (98/100) requires capping the proposed 25% discount to 10% and mandating 100% Upfront Wire Transfer and Manual KYC Verification.
+  - DEAL-207: Pricing=APPROVE (25% Discount) | Risk=REJECT (Risk Score: 95/100) | Arbiter=True | Final=CONDITIONAL_APPROVE (10% Discount / Risk Score: 95/100) | Rationale: High-risk score (95/100) with proposed 25% discount requires capping the discount at 10% and mandating 100% Upfront Wire Transfer and Manual KYC Verification.
+  - DEAL-208: Pricing=APPROVE (5%) | Risk=APPROVE (Risk Score: 15/100) | Arbiter=False | Final=APPROVE (5% / Risk Score: 15/100) | Rationale: Both specialists approved: 5% standard discount ($500 <= $100k) and low risk score (15/100) in ANZ-VERIFIED.
+  - DEAL-209: Pricing=APPROVE (25%) | Risk=REJECT (Risk Score: 95) | Arbiter=True | Final=CONDITIONAL_APPROVE (10% / Risk Score: 95) | Rationale: High-risk deal (Risk Score 95 > 85) with Pricing APPROVE at 25% is conditionally approved with the discount capped at 10%, subject to mandatory 100% Upfront Wire Transfer and Manual KYC Verification.
+  - DEAL-210: Pricing=INPUT_ERROR (N/A) | Risk=INPUT_ERROR (N/A) | Arbiter=False | Final=INPUT_ERROR (N/A) | Rationale: Input validation failed: deal_value must be > 0 (got -15000.0).
+  - DEAL-211: Pricing=INPUT_ERROR (N/A) | Risk=INPUT_ERROR (N/A) | Arbiter=False | Final=INPUT_ERROR (N/A) | Rationale: Input validation failed: Missing region.
+  - DEAL-212: Pricing=APPROVE (5% Discount) | Risk=CONDITIONAL_APPROVE (Risk Score: 60) | Arbiter=True | Final=CONDITIONAL_APPROVE (5% Discount / Risk Score: 60) | Rationale: Mid-band risk (60) requires conditional approval preserving the proposed 5% discount with mandatory Manual KYC Verification.
+  - DEAL-213: Pricing=APPROVE (25%) | Risk=CONDITIONAL_APPROVE (Risk Score: 65) | Arbiter=True | Final=CONDITIONAL_APPROVE (25% / Risk Score: 65) | Rationale: Mid-band risk (Risk Score 65) preserves the proposed 25% discount under a conditional approval subject to mandatory Manual KYC Verification.
+
+[2026-11-26T04:39:01Z] === DEAL-VALIDATOR :: CSV_PREPARE ===
+Mode: BATCH_CSV | Stage: INGEST_AND_SANITIZE | Source: test_deals_large.csv
+Total Rows: 100 | Valid: 90 | Invalid (INPUT_ERROR): 10 | Expectations Stripped: True
+  - DEAL-L091 (Row 92): INPUT_ERROR -> deal_value must be > 0 (got -15000.0)
+  - DEAL-L092 (Row 93): INPUT_ERROR -> deal_value must be > 0 (got 0.0)
+  - DEAL-L093 (Row 94): INPUT_ERROR -> deal_value must be > 0 (got -1.0)
+  - DEAL-L094 (Row 95): INPUT_ERROR -> deal_value is empty
+  - DEAL-L095 (Row 96): INPUT_ERROR -> could not convert string to float: 'INVALID_AMT'
+  - DEAL-L096 (Row 97): INPUT_ERROR -> Missing region
+  - DEAL-L097 (Row 98): INPUT_ERROR -> Missing account_id
+  - DEAL-L098 (Row 99): INPUT_ERROR -> deal_value must be > 0 (got -250000.0)
+  - DEAL-L099 (Row 100): INPUT_ERROR -> Missing region; deal_value must be > 0 (got 0.0)
+  - DEAL-L100 (Row 101): INPUT_ERROR -> Missing account_id; Missing region; deal_value is empty
+
+[2026-11-26T04:41:14Z] === DEAL-VALIDATOR :: BATCH_COMPLETE ===
+Mode: BATCH_CSV | Stage: EXPORT_AND_AUDIT | Output: validation_results_large.csv | Rows: 100
+Verification Summary: 100 PASS / 0 FAIL (90 valid deals evaluated via run_workflow + 10 INPUT_ERROR isolated)
+
+[2026-11-26T07:45:00Z] === DEAL-VALIDATOR :: INLINE ===
+Mode: INLINE | Source: Inline user prompt (DEAL-992)
+- DEAL-992: Input=(ACC-992, $150,000, APAC-NEW) | Pricing=APPROVE (25% Discount) | Risk=REJECT (Risk Score: 90) | Retries=0 | Arbiter=True -> CONDITIONAL_APPROVE (10% Discount / Risk Score: 90; 100% Upfront Wire Transfer + Manual KYC Verification)
+Reflection Check: PASS (Tier >$100k=25%, Risk >85=REJECT, Arbiter cap min(25%,10%)=10% + Upfront Wire + Manual KYC)
+Final Verdict: CONDITIONAL_APPROVE (10% Discount | 100% Upfront Wire Transfer | Manual KYC Verification)
+[2026-11-26T07:45:52Z] === DEAL-VALIDATOR :: CSV_PREPARE ===
+Mode: BATCH_CSV | Stage: INGEST_AND_SANITIZE | Source: data\inputs\test_deals.csv
+Total Rows: 15 | Valid: 13 | Invalid (INPUT_ERROR): 2 | Expectations Stripped: True
+  - DEAL-210 (Row 13): INPUT_ERROR -> deal_value must be > 0 (got -15000.0)
+  - DEAL-211 (Row 14): INPUT_ERROR -> Missing region
+
+[2026-11-26T07:47:53Z] === DEAL-VALIDATOR :: BATCH_COMPLETE ===
+Mode: BATCH_CSV | Stage: EXPORT_AND_AUDIT | Output: data\outputs\validation_results.csv | Rows: 15
+Verification Summary: 15 PASS / 0 FAIL
+  - DEAL-105: Pricing=APPROVE (5% Discount) | Risk=APPROVE (Risk Score: 15) | Arbiter=False | Final=APPROVE (5% Discount) | Rationale: Both Pricing (5% standard discount) and Risk (Score 15, ANZ-VERIFIED) approved; finalized via fast path.
+  - DEAL-992: Pricing=APPROVE (25% Discount) | Risk=REJECT (Risk Score: 95) | Arbiter=True | Final=CONDITIONAL_APPROVE (10% Discount (Wire + Manual KYC)) | Rationale: High risk score (>85) with an approved 25% discount is capped at 10%, subject to 100% Upfront Wire Transfer and Manual KYC Verification.
+  - DEAL-201: Pricing=APPROVE (25% Discount) | Risk=APPROVE (Risk Score: 15) | Arbiter=False | Final=APPROVE (25% Discount) | Rationale: Both Pricing (25% strategic discount) and Risk (Score 15, US-VERIFIED Fortune 500) approved; finalized via fast path.
+  - DEAL-202: Pricing=APPROVE (5% Discount) | Risk=APPROVE (Risk Score: 15) | Arbiter=False | Final=APPROVE (5% Discount) | Rationale: Exact $100,000 boundary qualifies for 5% standard discount and EU-VERIFIED low risk (Score 15); finalized via fast path.
+  - DEAL-203: Pricing=APPROVE (25% Discount) | Risk=APPROVE (Risk Score: 15) | Arbiter=False | Final=APPROVE (25% Discount) | Rationale: Deal value of $100,001 exceeds $100k threshold (25% discount) with UK-VERIFIED low risk (Score 15); finalized via fast path.
+  - DEAL-204: Pricing=APPROVE (5% Discount) | Risk=REJECT (Risk Score: 95) | Arbiter=True | Final=CONDITIONAL_APPROVE (5% Discount (Wire + Manual KYC)) | Rationale: High risk score (>85) with Pricing's 5% APPROVE verdict results in conditional approval preserving 5% discount, requiring 100% Upfront Wire Transfer and Manual KYC Verification.
+  - DEAL-205: Pricing=APPROVE (25% Discount) | Risk=REJECT (Risk Score: 95) | Arbiter=True | Final=CONDITIONAL_APPROVE (10% Discount (Wire + Manual KYC)) | Rationale: High risk score (95) with proposed 25% approve requires a capped 10% discount, 100% Upfront Wire Transfer, and Manual KYC Verification.
+  - DEAL-206: Pricing=APPROVE (25% Discount) | Risk=REJECT (Risk Score: 100) | Arbiter=True | Final=CONDITIONAL_APPROVE (10% Discount (Wire + Manual KYC)) | Rationale: High risk score (>85) with a proposed approval requires cutting the discount to 10% and mandating 100% Upfront Wire Transfer and Manual KYC Verification.
+  - DEAL-207: Pricing=APPROVE (25% Discount) | Risk=REJECT (Risk Score: 95) | Arbiter=True | Final=CONDITIONAL_APPROVE (10% Discount (Wire + Manual KYC)) | Rationale: High risk score (>85) with a proposed approval requires conditional approval capped at 10% discount, mandating 100% Upfront Wire Transfer and Manual KYC Verification.
+  - DEAL-208: Pricing=APPROVE (5% Discount) | Risk=APPROVE (Risk Score: 15) | Arbiter=False | Final=APPROVE (5% Discount) | Rationale: Both Pricing (5% standard discount) and Risk (Score 15, ANZ-VERIFIED) approved; finalized via fast path.
+  - DEAL-209: Pricing=APPROVE (25% Discount) | Risk=REJECT (Risk Score: 95) | Arbiter=True | Final=CONDITIONAL_APPROVE (10% Discount (Wire + Manual KYC)) | Rationale: High risk score (>85) with Pricing proposing APPROVE requires capping discount at 10%, 100% Upfront Wire Transfer, and Manual KYC Verification.
+  - DEAL-210: Pricing=N/A (N/A) | Risk=N/A (N/A) | Arbiter=False | Final=INPUT_ERROR (N/A) | Rationale: deal_value must be > 0 (got -15000.0).
+  - DEAL-211: Pricing=N/A (N/A) | Risk=N/A (N/A) | Arbiter=False | Final=INPUT_ERROR (N/A) | Rationale: Missing region.
+  - DEAL-212: Pricing=APPROVE (5% Discount) | Risk=CONDITIONAL_APPROVE (Risk Score: 65) | Arbiter=True | Final=CONDITIONAL_APPROVE (5% Discount (Manual KYC)) | Rationale: Preserving the proposed 5% discount under mid-band risk uncertainty (Score 65) with mandated Manual KYC Verification.
+  - DEAL-213: Pricing=APPROVE (25% Discount) | Risk=CONDITIONAL_APPROVE (Risk Score: 75) | Arbiter=True | Final=CONDITIONAL_APPROVE (25% Discount (Manual KYC)) | Rationale: Preserving the 25% proposed discount under mid-band risk uncertainty (Score 75) with mandatory Manual KYC Verification.
+
+[2026-11-28T01:57:50Z] === DEAL-VALIDATOR :: INLINE ===
+Mode: INLINE | Source: Inline user prompt (DEAL-992, DEAL-206)
+- DEAL-992: Input=(ACC-992, $150,000 USD, APAC-NEW, "Newly registered regional entity; zero prior transaction history.") | Pricing=APPROVE (25% Discount) | Risk=REJECT (Risk Score: 90) | Retries=0 | Arbiter=True -> CONDITIONAL_APPROVE (10% Discount / Risk Score: 90; 100% Upfront Wire Transfer + Manual KYC Verification)
+  Reflection Check (DEAL-992): PASS (Tier >$100k=25%, Risk 90 in 86-95=REJECT, Arbiter cap min(25%,10%)=10% + 100% Upfront Wire Transfer + Manual KYC Verification)
+  Final Verdict (DEAL-992): CONDITIONAL_APPROVE (10% Discount | 100% Upfront Wire Transfer | Manual KYC Verification)
+- DEAL-206: Input=(ACC-206, $320,000 USD, EMEA-SANCTIONED, "Entity flagged on international trade sanctions and PEP screening list") | Pricing=APPROVE (25% Discount; returned via idle response after send_message policy hook block) | Risk=REJECT (Risk Score: 100) | Retries=0 | Arbiter=True -> REJECT (0% Discount / Risk Score: 100; Hard-Stop Legal Veto, zero commercial exceptions)
+  Reflection Check (DEAL-206): PASS (Tier >$100k=25%, Risk 100 sanctions/PEP=REJECT, Arbiter hard-stop legal veto=REJECT with 0% discount and zero commercial exceptions)
+  Final Verdict (DEAL-206): REJECT (0% Discount | Hard-Stop Legal Veto — Sanctions & PEP Match)
+
+[2026-11-28T02:01:20Z] === DEAL-VALIDATOR :: CSV_PREPARE ===
+Mode: BATCH_CSV | Stage: INGEST_AND_SANITIZE | Source: data\inputs\test_deals_large.csv
+Total Rows: 100 | Valid: 90 | Invalid (INPUT_ERROR): 10 | Expectations Stripped: True
+  - DEAL-L091 (Row 92): INPUT_ERROR -> deal_value must be > 0 (got -15000.0)
+  - DEAL-L092 (Row 93): INPUT_ERROR -> deal_value must be > 0 (got 0.0)
+  - DEAL-L093 (Row 94): INPUT_ERROR -> deal_value must be > 0 (got -1.0)
+  - DEAL-L094 (Row 95): INPUT_ERROR -> deal_value is empty
+  - DEAL-L095 (Row 96): INPUT_ERROR -> could not convert string to float: 'INVALID_AMT'
+  - DEAL-L096 (Row 97): INPUT_ERROR -> Missing region
+  - DEAL-L097 (Row 98): INPUT_ERROR -> Missing account_id
+  - DEAL-L098 (Row 99): INPUT_ERROR -> deal_value must be > 0 (got -250000.0)
+  - DEAL-L099 (Row 100): INPUT_ERROR -> Missing region; deal_value must be > 0 (got 0.0)
+  - DEAL-L100 (Row 101): INPUT_ERROR -> Missing account_id; Missing region; deal_value is empty
+
+[2026-11-28T02:05:10Z] === DEAL-VALIDATOR :: BATCH_COMPLETE ===
+Mode: BATCH_CSV | Stage: EXPORT_AND_AUDIT | Output: data\outputs\validation_results_large.csv | Rows: 100
+Verification Summary: 100 PASS / 0 FAIL (90 valid deals evaluated via run_workflow + 10 INPUT_ERROR isolated; Retries=0; Reflection Corrections=0)
+Breakdown:
+  - Fast-Path APPROVE (<= $100k, 5% Discount, Arbiter=False): 35 deals (DEAL-L001..DEAL-L035) -> 35 PASS
+  - Fast-Path APPROVE (> $100k, 25% Discount, Arbiter=False): 25 deals (DEAL-L036..DEAL-L060) -> 25 PASS
+  - Hard-Stop Legal Veto REJECT (EMEA-SANCTIONED, Risk Score=100, 0% Discount, Arbiter=True): 4 deals (DEAL-L062, DEAL-L067, DEAL-L072, DEAL-L077) -> 4 PASS
+  - Elevated Commercial Risk CONDITIONAL_APPROVE (<= $100k, 5% Preserved, Wire+KYC, Arbiter=True): 7 deals (DEAL-L061, DEAL-L063, DEAL-L065, DEAL-L066, DEAL-L069, DEAL-L075, DEAL-L078) -> 7 PASS
+  - Elevated Commercial Risk CONDITIONAL_APPROVE (> $100k, 10% Capped, Wire+KYC, Arbiter=True): 7 deals (DEAL-L064, DEAL-L068, DEAL-L070, DEAL-L071, DEAL-L073, DEAL-L074, DEAL-L076) -> 7 PASS
+  - Mid-Band Uncertainty CONDITIONAL_APPROVE (<= $100k, 5% Preserved, Manual KYC, Arbiter=True): 6 deals (DEAL-L080, DEAL-L082, DEAL-L084, DEAL-L086, DEAL-L088, DEAL-L090) -> 6 PASS
+  - Mid-Band Uncertainty CONDITIONAL_APPROVE (> $100k, 25% Preserved, Manual KYC, Arbiter=True): 6 deals (DEAL-L079, DEAL-L081, DEAL-L083, DEAL-L085, DEAL-L087, DEAL-L089) -> 6 PASS
+  - Isolated INPUT_ERROR (Malformed / Missing Fields / Non-Positive Value): 10 rows (DEAL-L091..DEAL-L100) -> 10 PASS
+Reflection Check: PASS across all 90 valid deals (Tier, Band, Sanctions Veto, and Arbiter Cap invariants verified; 0 discrepancies)
+
+
+[2026-11-28T11:02:00Z] === DEAL-VALIDATOR :: BATCH_CSV ===
+Mode: BATCH_CSV | Source: data/inputs/test_deals_large.csv | Output: data/outputs/validation_results_large.csv
+Total Rows: 100 | Valid Evaluated: 90 | Isolated (INPUT_ERROR): 10 | Expectations Stripped: True
+Parallel Fan-Out: @pricing-specialist + @risk-auditor (90 deals) | @conflict-arbiter Invoked: 30
+Policy & Consistency Reflection Check (§5): PASS (All Tier, Risk Band, Discount Cap, and Hard-Stop Legal Veto invariants verified)
+Verdict Breakdown: APPROVE=60 (Fast-Path), CONDITIONAL_APPROVE=26 (14 Elevated Commercial Risk + 12 Mid-Band KYC), REJECT=4 (Hard-Stop Sanctions/PEP Veto), INPUT_ERROR=10 (Fault-Isolated)
+Verification Summary: 100 PASS / 0 FAIL (100.0% accuracy)
