@@ -37,3 +37,12 @@ In accordance with **AUT** academic integrity guidelines, generative AI tools we
 ## Assessment Scope Disclaimer
 
 > **Note:** As a proof-of-concept tailored to ONARIT804 assessment parameters, this system represents a simplified governance model operating on synthetic deal data, local CSV/text-log persistence, and a deterministic browser-based topology simulator. Production enterprise deployment would require authenticated CRM/ERP integrations, live third-party KYC and international sanctions/PEP screening APIs, tamper-evident cryptographic audit storage, role-based access control (RBAC), and formal legal/compliance sign-off.
+
+---
+
+## References
+
+* Amershi, S., Weld, D., Vorvoreanu, M., Fourney, A., Nushi, B., Collisson, P., Suh, J., Iqbal, S., Bennett, P. N., Inkpen, K., Teevan, J., Kikin-Gil, R., & Horvitz, E. (2019). Guidelines for human-AI interaction. In *Proceedings of the 2019 CHI Conference on Human Factors in Computing Systems* (Paper 3, pp. 1–13). Association for Computing Machinery. https://doi.org/10.1145/3290605.3300233
+* Anthropic. (2024, December 19). *Building effective agents*. https://www.anthropic.com/engineering/building-effective-agents
+* Hohpe, G., & Woolf, B. (2003). *Enterprise integration patterns: Designing, building, and deploying messaging solutions*. Addison-Wesley Professional.
+* Shinn, N., Cassano, F., Gopinath, A., Narasimhan, K., & Yao, S. (2023). Reflexion: Language agents with verbal reinforcement learning. In *Advances in Neural Information Processing Systems* (Vol. 36, pp. 8634–8652). https://arxiv.org/abs/2303.11366
